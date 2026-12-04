@@ -3,9 +3,12 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Instances.ZMod
 
 @[expose] public section
+
+set_option maxSynthPendingDepth 3
 
 namespace Arxiv240400745
 

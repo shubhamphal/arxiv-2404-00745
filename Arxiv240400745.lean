@@ -3,9 +3,13 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Instances.ZMod
 
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Zify
 
 /-!
 # Frattini-Resistant Pro-p Groups with Essential Triple Massey Products
@@ -3747,18 +3751,18 @@ private instance instGroupULift (G : Type) [Group G] : Group (ULift.{u} G) where
   div x y := ULift.up (x.down / y.down)
   npow n x := ULift.up (x.down ^ n)
   zpow n x := ULift.up (x.down ^ n)
-  mul_assoc x y z := ULift.ext _ _ (mul_assoc x.down y.down z.down)
-  one_mul x := ULift.ext _ _ (one_mul x.down)
-  mul_one x := ULift.ext _ _ (mul_one x.down)
-  inv_mul_cancel x := ULift.ext _ _ (inv_mul_cancel x.down)
-  div_eq_mul_inv x y := ULift.ext _ _ (div_eq_mul_inv x.down y.down)
-  npow_zero x := ULift.ext _ _ (pow_zero x.down)
-  npow_succ n x := ULift.ext _ _ (pow_succ x.down n)
-  zpow_zero' x := ULift.ext _ _ (zpow_zero x.down)
-  zpow_succ' n x := ULift.ext _ _ (by
+  mul_assoc x y z := ULift.ext (mul_assoc x.down y.down z.down)
+  one_mul x := ULift.ext (one_mul x.down)
+  mul_one x := ULift.ext (mul_one x.down)
+  inv_mul_cancel x := ULift.ext (inv_mul_cancel x.down)
+  div_eq_mul_inv x y := ULift.ext (div_eq_mul_inv x.down y.down)
+  npow_zero x := ULift.ext (pow_zero x.down)
+  npow_succ n x := ULift.ext (pow_succ x.down n)
+  zpow_zero' x := ULift.ext (zpow_zero x.down)
+  zpow_succ' n x := ULift.ext (by
     change x.down ^ ((n + 1 : ℕ) : ℤ) = x.down ^ ((n : ℕ) : ℤ) * x.down
     rw [zpow_natCast, zpow_natCast, pow_succ])
-  zpow_neg' n x := ULift.ext _ _ (by
+  zpow_neg' n x := ULift.ext (by
     change x.down ^ Int.negSucc n = (x.down ^ ((n + 1 : ℕ) : ℤ))⁻¹
     rw [zpow_negSucc, zpow_natCast])
 
@@ -3809,7 +3813,7 @@ theorem odd_prime_counterexample_quadrelli {p : ℕ} (hp : Nat.Prime p) (hp2 : p
     have hmem : g.down ^ p ^ m ∈ N₀ := (QuotientGroup.eq_one_iff _).mp hm
     have hpow : ∀ n : ℕ, (g ^ n).down = g.down ^ n := fun n =>
       map_pow (uliftMulEquiv G₀) g n
-    have heq : g ^ p ^ m = ULift.up (g.down ^ p ^ m) := ULift.ext _ _ (hpow (p ^ m))
+    have heq : g ^ p ^ m = ULift.up (g.down ^ p ^ m) := ULift.ext (hpow (p ^ m))
     rw [heq]
     exact hmem
   · intro S x H hxp

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv240400745.frattiniResistant_iff_posetEmbedding",
+    "Arxiv240400745.frattiniResistant_torsionFree_and_subgroup",
+    "Arxiv240400745.frattiniResistant_of_twistedModSqLift",
+    "Arxiv240400745.finite_commutatorCentralizer_wreath_lift",
+    "Arxiv240400745.isProP_borromeanProP",
+    "Arxiv240400745.frattiniResistant_borromeanProP_of_odd",
+    "Arxiv240400745.not_frattiniResistant_borromeanProP_two",
+    "Arxiv240400745.frattiniResistant_borromeanProP_iff",
+    "Arxiv240400745.cup_product_trivial_borromeanProP",
+    "Arxiv240400745.tripleMassey_vanishes_iff_det",
+    "Arxiv240400745.card_essentialTripleMassey_borromeanProP",
+    "Arxiv240400745.odd_prime_counterexample_quadrelli",
+    "Arxiv240400745.not_arxiv_2404_00745",
+    "Arxiv240400745.openSubgroup_torsion_and_no_global_twistedLift",
+    "Arxiv240400745.directProduct_procyclic_dichotomy",
+    "Arxiv240400745.degenerateHNNProP_massey_and_not_frattiniResistant",
+    "Arxiv240400745.rankedBorromeanProP_infinite_family"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

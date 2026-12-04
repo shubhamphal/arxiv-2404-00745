@@ -1,0 +1,424 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2404-00745"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/arxiv_2404_00745.tex refuting Conjectures 1.4 and 7.3 of Claudio
+    Quadrelli (arXiv:2404.00745, 2024; J. Pure Appl. Algebra 229 (2025), no. 1,
+    Paper No. 107857) for every odd prime p. Proves that the one-relator
+    commutator-centralizer pro-p group G_p = <a, b, t | [[a, b], t] = 1>_{pro-p}
+    is Frattini-resistant if and only if p != 2, via a general local twisted
+    modulo-p^2 character-lifting criterion for odd primes and a finite groupoid
+    twisted wreath-product lifting theorem for all primes p together with an
+    explicit Heisenberg obstruction at p = 2. Establishes that all cup products
+    in H^1(G_p, Z/pZ) vanish, classifies vanishing triple Massey products on G_p
+    by the determinantal equation
+    (alpha_1(a) alpha_2(b) - alpha_1(b) alpha_2(a)) alpha_3(t) =
+    alpha_1(t) (alpha_2(a) alpha_3(b) - alpha_2(b) alpha_3(a)), and proves that
+    exactly p^4 (p - 1)^3 (p + 1)^2 of the p^9 character triples on G_p carry an
+    essential triple Massey product, yielding universe-polymorphic
+    counterexamples to Conjectures 1.4 and 7.3 at every odd prime p. Further
+    proves that G_p is neither Wurfel absolutely torsion-free nor globally
+    twisted modulo-p^2 liftable (hence not 1-cyclotomic), that G_p x Z_p is not
+    Frattini-resistant with a general converse restoring p-torsion-free
+    abelianizations, that the two-generator degeneration
+    B_p = <a, b | [[a, b], b] = 1>_{pro-p} fails to be Frattini-resistant for
+    every prime p while carrying an essential triple Massey product, and that
+    G_{p, k} = <e_0, ..., e_{k + 2} | [[e_0, e_1], e_2] = 1>_{pro-p} gives
+    pairwise non-isomorphic Frattini-resistant counterexamples in every minimal
+    generator rank k + 3 >= 3 for every odd prime p.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.GR", "math.NT"]
+  msc2020: ["12G05", "20E18", "20E06", "20J06"]
+
+sources:
+  - title: "Frattini-Resistant Pro-p Groups with Essential Triple Massey Products"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2404_00745.tex"
+    relationship: "other"
+    note: "Complete negative resolution of Conjectures 1.4 and 7.3 of arXiv:2404.00745 for every odd prime p, proving the sharp prime-parity Frattini-resistance dichotomy on G_p = <a, b, t | [[a, b], t] = 1>_{pro-p} via local twisted modulo-p^2 character lifting and finite groupoid twisted wreath products, the determinantal classification and exact count p^4 (p - 1)^3 (p + 1)^2 of essential triple Massey products, failure of Wurfel absolute torsion-freeness and global 1-cyclotomicity, the G_p x Z_p direct-product dichotomy, failure on B_p = <a, b | [[a, b], b] = 1>_{pro-p} for every prime p, and pairwise non-isomorphic counterexamples in every rank k + 3 >= 3, formalized in Lean 4 with a 24-page companion AMS paper (paper/arxiv_2404_00745.tex, paper/arxiv_2404_00745.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Directed graphs, Frattini-resistance, and maximal pro-$p$ Galois groups"
+    authors:
+      - "Claudio Quadrelli"
+    id: "https://arxiv.org/abs/2404.00745"
+    type: "paper"
+    location: "J. Pure Appl. Algebra 229 (2025), no. 1, Paper No. 107857 (doi:10.1016/j.jpaa.2024.107857); arXiv:2404.00745 (March 31, 2024; revised December 13, 2024)"
+    relationship: "background"
+    note: "Studies Frattini-resistant pro-p groups and poses Conjecture 1.4 (and its upper-unitriangular restatement Conjecture 7.3 in Section 7.2) asking whether every Frattini-resistant pro-p group has no essential triple Massey products in continuous Z/pZ-cohomology."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Homology, Massey products and maps between groups"
+    authors:
+      - "William G. Dwyer"
+    id: "https://doi.org/10.1016/0022-4049(75)90006-7"
+    type: "paper"
+    location: "J. Pure Appl. Algebra 6 (1975), no. 2, 177-190"
+    relationship: "background"
+    note: "Establishes the correspondence between defining systems and vanishing of Massey products and homomorphisms into upper-unitriangular matrix groups."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the Massey vanishing conjecture and formal Hilbert 90"
+    authors:
+      - "Alexander Merkurjev"
+      - "Federico Scavia"
+    id: "https://doi.org/10.1112/plms.70036"
+    type: "paper"
+    location: "Proc. Lond. Math. Soc. (3) 130 (2025), no. 3, Paper No. e70036"
+    relationship: "background"
+    note: "Proves that every 1-cyclotomic pro-p group satisfies the triple Massey vanishing property (Theorem 1.3), contrasting with local twisted modulo-p^2 lifting on G_p."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Frattini-resistant direct products of pro-$p$ groups"
+    authors:
+      - "Ilir Snopce"
+      - "Slobodan Tanushevski"
+    id: "https://doi.org/10.1016/j.jalgebra.2023.01.012"
+    type: "paper"
+    location: "J. Algebra 622 (2023), 351-365"
+    relationship: "background"
+    note: "Develops the theory of Frattini-resistant pro-p groups and their behavior under direct products."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On a class of pro-$p$ groups occurring in Galois theory"
+    authors:
+      - "Tilmann Wurfel"
+    id: "https://doi.org/10.1016/0022-4049(85)90063-5"
+    type: "paper"
+    location: "J. Pure Appl. Algebra 36 (1985), 95-103"
+    relationship: "background"
+    note: "Introduces absolute torsion-freeness (torsion-free abelianizations of all closed subgroups) for pro-p groups."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all 17 exported theorems in namespace Arxiv240400745:
+    equivalence of the root criterion for Frattini-resistance with poset
+    embedding of topologically finitely generated closed subgroups, p-power
+    torsion-freeness, and subgroup heredity
+    (frattiniResistant_iff_posetEmbedding,
+    frattiniResistant_torsionFree_and_subgroup); the local twisted modulo-p^2
+    character-lifting criterion for Frattini-resistance at odd primes
+    (frattiniResistant_of_twistedModSqLift); the all-prime finite groupoid
+    twisted wreath-product lifting theorem for commutator-centralizer relations
+    (finite_commutatorCentralizer_wreath_lift); the pro-p property and sharp
+    p != 2 Frattini-resistance dichotomy for G_p
+    (isProP_borromeanProP, frattiniResistant_borromeanProP_of_odd,
+    not_frattiniResistant_borromeanProP_two, frattiniResistant_borromeanProP_iff);
+    cup-product triviality, determinantal classification of vanishing triple
+    Massey products, and the exact count p^4 (p - 1)^3 (p + 1)^2 of essential
+    triples on G_p (cup_product_trivial_borromeanProP,
+    tripleMassey_vanishes_iff_det, card_essentialTripleMassey_borromeanProP);
+    the universe-polymorphic all-odd-prime counterexample and full negation of
+    Conjecture 7.3 / Conjecture 1.4 of arXiv:2404.00745
+    (odd_prime_counterexample_quadrelli, not_arxiv_2404_00745); index-p^2
+    open-subgroup abelianization p-torsion and non-existence of globally
+    oriented twisted modulo-p^2 lifts alongside existence of local twisted lifts
+    (openSubgroup_torsion_and_no_global_twistedLift); the G_p x Z_p
+    direct-product collapse and general converse restoring p-torsion-free
+    abelianizations (directProduct_procyclic_dichotomy); essential triple Massey
+    products and all-prime non-Frattini-resistance on the two-generator
+    degeneration B_p (degenerateHNNProP_massey_and_not_frattiniResistant); and
+    the infinite family G_{p, k} of pairwise non-isomorphic counterexamples in
+    every minimal generator rank k + 3 >= 3 (rankedBorromeanProP_infinite_family).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >-
+        Gemini system performing proof construction, Lean 4 formalization
+        against Mathlib, kernel and axiom verification, comparator checking,
+        and AMS paper preparation.
+      scope: >-
+        Local twisted modulo-p^2 character-lifting criterion, finite groupoid
+        twisted wreath-product lifting via F_p linear duality and carry
+        cancellation, projective-limit pro-p presentations and sharp p != 2
+        dichotomy on G_p, determinantal classification and exact enumeration of
+        essential triple Massey products, open-subgroup torsion and global
+        orientation obstruction, direct-product dichotomy, two-generator
+        degeneration B_p, higher-rank family G_{p, k}, Lean 4 formalization in
+        Arxiv240400745.lean, and companion exposition
+        paper/arxiv_2404_00745.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified statement fidelity of pro-p groups, Frattini subgroups,
+    Frattini-resistance, upper-unitriangular triple Massey products, and
+    Conjectures 1.4 and 7.3 against arXiv:2404.00745 (and J. Pure Appl. Algebra
+    229 (2025), Paper No. 107857), checked zero-sorry and standard-axiom-only
+    compilation under mathlibStandardSet linters, verified Challenge.lean
+    against Solution.lean with comparator, and checked alignment with
+    paper/arxiv_2404_00745.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv240400745.lean"
+    description: >-
+      Self-contained definitions and proofs refuting Conjectures 1.4 and 7.3 of
+      arXiv:2404.00745 for every odd prime p and establishing the local twisted
+      modulo-p^2 lifting criterion, finite groupoid twisted wreath-product
+      lifting, determinantal classification and exact count of essential triple
+      Massey products on G_p, open-subgroup torsion and global orientation
+      obstruction, direct-product dichotomy, two-generator degeneration B_p, and
+      higher-rank family G_{p, k}.
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 27 public definitions, 36
+      public instances, and 17 exported theorem signatures for comparator
+      verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution module importing Arxiv240400745 for kernel-level verification
+      against Challenge.lean.
+
+alignment:
+  definitions:
+    - source: "Pro-p group predicate IsProP"
+      lean: "Arxiv240400745.IsProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Every open normal subgroup N of G has quotient G / N a p-group (with G compact, Hausdorff, and totally disconnected)."
+    - source: "Frattini subgroup Phi(H) (Equation (1))"
+      lean: "Arxiv240400745.frattiniIn"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Topological closure in G of the subgroup generated by p-th powers and commutators of elements of H."
+    - source: "Closed subgroup closedSpan generated by a subset S"
+      lean: "Arxiv240400745.closedSpan"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Topological closure of Subgroup.closure S in G."
+    - source: "Frattini-resistance root criterion (Equation (2))"
+      lean: "Arxiv240400745.FrattiniResistant"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every finite subset S of G and every x in G, x^p in Phi(overline(<S>)) implies x in overline(<S>)."
+    - source: "Poset-embedding Frattini-resistance IsPosetFrattiniResistant"
+      lean: "Arxiv240400745.IsPosetFrattiniResistant"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For all finite subsets S_1, S_2 of G, Phi(overline(<S_1>)) <= Phi(overline(<S_2>)) holds if and only if overline(<S_1>) <= overline(<S_2>)."
+    - source: "Continuous Z/pZ-character predicate IsAdditiveChar"
+      lean: "Arxiv240400745.IsAdditiveChar"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Continuous multiplicative-to-additive homomorphism G -> ZMod p representing a class in H^1(G, Z/pZ)."
+    - source: "Second-superdiagonal U_3(Z/pZ) lift IsSecondEntry (Equation (3))"
+      lean: "Arxiv240400745.IsSecondEntry"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Continuous map f : G -> ZMod p satisfying f(x y) = f(x) + f(y) + alpha_1(x) alpha_2(y), encoding cup-product vanishing alpha_1 cup alpha_2 = 0."
+    - source: "Corner U_4(Z/pZ) lift IsThirdEntry (Equation (4))"
+      lean: "Arxiv240400745.IsThirdEntry"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Continuous map h : G -> ZMod p satisfying h(x y) = h(x) + h(y) + alpha_1(x) g(y) + f(x) alpha_3(y), encoding vanishing of the triple Massey product."
+    - source: "Essential triple Massey product predicate HasEssentialTripleMassey"
+      lean: "Arxiv240400745.HasEssentialTripleMassey"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Pairwise cup products (alpha_1, alpha_2) and (alpha_2, alpha_3) admit continuous second-superdiagonal maps, while no continuous triple (f, g, h) extends (alpha_1, alpha_2, alpha_3) to U_4(Z/pZ)."
+    - source: "Additive embedding iota_p : Z/pZ -> Z/p^2Z"
+      lean: "Arxiv240400745.modSqEmbed"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Injective multiplication-by-p embedding ZMod p -> ZMod (p^2)."
+    - source: "Reduction pi_p : Z/p^2Z -> Z/pZ"
+      lean: "Arxiv240400745.modSqProj"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Canonical modulo-p projection ZMod (p^2) -> ZMod p."
+    - source: "Twisted modulo-p^2 character lift IsTwistedModSqLift (Equation (8))"
+      lean: "Arxiv240400745.IsTwistedModSqLift"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Continuous maps beta : K -> ZMod p and xi : K -> ZMod (p^2) with beta additive, pi_p(xi(x)) = chi(x), and xi(x y) = xi(x) + xi(y) + iota_p(beta(x) chi(y))."
+    - source: "Group commutator [x, y] = x y x^{-1} y^{-1}"
+      lean: "Arxiv240400745.grpComm"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Standard group commutator x * y * x^{-1} * y^{-1}."
+    - source: "Index type N_p(I, R) of open normal finite p-quotients"
+      lean: "Arxiv240400745.ProPQuot"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Normal subgroups N of FreeGroup alpha containing rels such that FreeGroup alpha / N is a finite p-group."
+    - source: "Discrete finite quotient fiber F(I) / N"
+      lean: "Arxiv240400745.ProPFiber"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Finite p-group quotient FreeGroup alpha / N.1 equipped with the discrete topology."
+    - source: "Transition homomorphism pi_{N_1, N_2}"
+      lean: "Arxiv240400745.proPTransition"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Canonical quotient homomorphism ProPFiber N_1 -> ProPFiber N_2 for N_1 <= N_2."
+    - source: "Coherent projective-limit subgroup proPLimitSubgroup"
+      lean: "Arxiv240400745.proPLimitSubgroup"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Closed subgroup of compatible families in the product over all N in ProPQuot p alpha rels."
+    - source: "Projective-limit pro-p presentation G_p<I | R> (Section 4.1)"
+      lean: "Arxiv240400745.ProPPresented"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Compact Hausdorff totally disconnected pro-p group presented by generators alpha and relators rels."
+    - source: "Canonical generator proPGen i = iota(e_i)"
+      lean: "Arxiv240400745.proPGen"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Image of the i-th free-group generator inside ProPPresented p alpha rels."
+    - source: "Commutator-centralizer relator [[e_0, e_1], e_2]"
+      lean: "Arxiv240400745.rankedBorromeanRelator"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Double commutator relator [[e_0, e_1], e_2] in FreeGroup (Fin (k + 3))."
+    - source: "One-relator commutator-centralizer pro-p group G_p (Equation (5))"
+      lean: "Arxiv240400745.BorromeanProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Pro-p group <a, b, t | [[a, b], t] = 1>_{pro-p} realized as ProPPresented p (Fin 3) {rankedBorromeanRelator 0}."
+    - source: "Distinguished generators a, b, t of G_p"
+      lean: "Arxiv240400745.borromeanGen"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Canonical generators borromeanGen p 0, 1, 2 representing a, b, t in BorromeanProP p."
+    - source: "Higher-rank pro-p group G_{p, k} (Theorem 1.4(4))"
+      lean: "Arxiv240400745.RankedBorromeanProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Pro-p group <e_0, ..., e_{k + 2} | [[e_0, e_1], e_2] = 1>_{pro-p} of minimal generator rank k + 3."
+    - source: "Degenerate two-generator relator [[e_0, e_1], e_1]"
+      lean: "Arxiv240400745.degenerateHNNRelator"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Relator [[e_0, e_1], e_1] in FreeGroup (Fin 2) obtained by identifying t with b."
+    - source: "Two-generator degenerate pro-p group B_p (Theorem 1.4(3))"
+      lean: "Arxiv240400745.DegenerateHNNProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Pro-p group <a, b | [[a, b], b] = 1>_{pro-p} realized as ProPPresented p (Fin 2) {degenerateHNNRelator}."
+    - source: "Free procyclic pro-p group Z_p (Section 6.2)"
+      lean: "Arxiv240400745.ProcyclicProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Free pro-p group on one generator ProPPresented p (Fin 1) empty."
+    - source: "Closed derived subgroup overline([H, H])"
+      lean: "Arxiv240400745.closedDerived"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Topological closure in G of the commutator subgroup [H, H]."
+  statements:
+    - source: "Proposition 2.1(1) (equivalence with poset embedding)"
+      lean: "Arxiv240400745.frattiniResistant_iff_posetEmbedding"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "In any Hausdorff topological group, FrattiniResistant G p is equivalent to IsPosetFrattiniResistant G p."
+    - source: "Proposition 2.1(2) (torsion-freeness and subgroup heredity)"
+      lean: "Arxiv240400745.frattiniResistant_torsionFree_and_subgroup"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Frattini-resistance implies trivial p-power torsion (and full torsion-freeness for pro-p groups) and passes to every subgroup."
+    - source: "Theorem 1.2 (local twisted modulo-p^2 lifting criterion)"
+      lean: "Arxiv240400745.frattiniResistant_of_twistedModSqLift"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For any odd prime p, a pro-p group in which every continuous Z/pZ-character on every open subgroup admits a continuous twisted modulo-p^2 lift is Frattini-resistant."
+    - source: "Theorem 1.3 (finite groupoid twisted wreath-product lifting)"
+      lean: "Arxiv240400745.finite_commutatorCentralizer_wreath_lift"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every prime p, every finite p-group Q preserving [[phi(i_0), phi(i_1)], phi(i_2)] = 1, and every homomorphism chi : K -> Z/pZ on K <= Q, there is a finite p-group extension W -> Q preserving the relation and equipping chi on the preimage of K with a twisted modulo-p^2 lift."
+    - source: "Section 4.1 (pro-p structure of G_p)"
+      lean: "Arxiv240400745.isProP_borromeanProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every prime p, BorromeanProP p satisfies IsProP."
+    - source: "Proposition 4.1 (Frattini-resistance of G_p for odd primes)"
+      lean: "Arxiv240400745.frattiniResistant_borromeanProP_of_odd"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every odd prime p, BorromeanProP p is Frattini-resistant."
+    - source: "Proposition 4.2 (failure of Frattini-resistance of G_2)"
+      lean: "Arxiv240400745.not_frattiniResistant_borromeanProP_two"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "BorromeanProP 2 is not Frattini-resistant, witnessed by x = [a, b] b t^{-1} and H = overline(<a, b^2, b t^{-1}>) separated in U_3(Z/2Z)."
+    - source: "Theorem 1.1(1) (sharp prime-parity dichotomy for G_p)"
+      lean: "Arxiv240400745.frattiniResistant_borromeanProP_iff"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every prime p, BorromeanProP p is Frattini-resistant if and only if p != 2."
+    - source: "Proposition 5.1(1) and Theorem 1.1(2) (cup-product triviality on G_p)"
+      lean: "Arxiv240400745.cup_product_trivial_borromeanProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Every pair of continuous homomorphisms BorromeanProP p -> ZMod p admits a continuous second-superdiagonal map."
+    - source: "Proposition 5.1(2) and Theorem 1.1(2) (determinantal triple Massey criterion)"
+      lean: "Arxiv240400745.tripleMassey_vanishes_iff_det"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "A character triple (alpha_1, alpha_2, alpha_3) on BorromeanProP p lifts to U_4(Z/pZ) if and only if Equation (6) holds."
+    - source: "Proposition 5.2 and Theorem 1.1(3) (exact count of essential triples)"
+      lean: "Arxiv240400745.card_essentialTripleMassey_borromeanProP"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Of the p^9 continuous character triples on BorromeanProP p, exactly p^4 (p - 1)^3 (p + 1)^2 have essential triple Massey products."
+    - source: "Theorem 1.1 and Section 5.2 (universe-polymorphic all-odd-prime counterexample)"
+      lean: "Arxiv240400745.odd_prime_counterexample_quadrelli"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "In any universe u and for every odd prime p, there exists a compact Hausdorff totally disconnected Frattini-resistant pro-p group carrying an essential triple Massey product."
+    - source: "Theorem 1.1 and Section 5.2 (refutation of Quadrelli Conjectures 1.4 and 7.3)"
+      lean: "Arxiv240400745.not_arxiv_2404_00745"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "Universe-polymorphic negation of Conjecture 7.3 (and equivalently Conjecture 1.4) of Quadrelli (arXiv:2404.00745)."
+    - source: "Theorem 1.4(1) (open-subgroup torsion and obstruction to global twisted lifts)"
+      lean: "Arxiv240400745.openSubgroup_torsion_and_no_global_twistedLift"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every odd prime p, G_p has a normal open subgroup K_p of index p^2 with nontrivial abelianization p-torsion at z = [a^p, b] and a continuous character chi_0 admitting a local twisted modulo-p^2 lift but no lift oriented by the restriction of any global character of G_p."
+    - source: "Theorem 1.4(2) (direct-product collapse with Z_p and converse restoration)"
+      lean: "Arxiv240400745.directProduct_procyclic_dichotomy"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every odd prime p, both G_p and Z_p are Frattini-resistant while G_p x Z_p is not; conversely, Frattini-resistance of G x Z_p forces every topologically finitely generated closed subgroup of G to have p-torsion-free abelianization."
+    - source: "Proposition 7.1 and Theorem 1.4(3) (two-generator degeneration B_p)"
+      lean: "Arxiv240400745.degenerateHNNProP_massey_and_not_frattiniResistant"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every prime p, DegenerateHNNProP p is a pro-p group carrying an essential triple Massey product and failing to be Frattini-resistant."
+    - source: "Theorem 1.4(4) (infinite family across all minimal generator ranks >= 3)"
+      lean: "Arxiv240400745.rankedBorromeanProP_infinite_family"
+      module: "Arxiv240400745"
+      status: "exact"
+      note: "For every prime p and k >= 0, RankedBorromeanProP p k is a pro-p group with |H^1| = p^{k + 3} and an essential triple Massey product, is Frattini-resistant iff p != 2, and admits no continuous surjection onto higher ranks."

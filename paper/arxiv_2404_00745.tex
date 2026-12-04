@@ -1,0 +1,1118 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\leandecl}[2]{\texttt{#2} (\texttt{Arxiv240400745.\allowbreak{}lean\allowbreak\#L#1})}
+
+\emergencystretch=1.5em
+\raggedbottom
+
+\title[Frattini-Resistant Pro-\texorpdfstring{$p$}{p} Groups and Triple Massey Products]{Frattini-Resistant Pro-\texorpdfstring{$p$}{p} Groups with Essential Triple Massey Products}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 12G05, 20E18; Secondary 20E06, 20J06}
+\keywords{Frattini-resistant pro-$p$ groups, triple Massey products, upper-unitriangular representations, pro-$p$ HNN extensions, twisted character lifting, maximal pro-$p$ Galois groups}
+
+\begin{document}
+
+\begin{abstract}
+A pro-$p$ group $G$ is called Frattini-resistant if the assignment $H \mapsto \Phi(H)$ embeds the poset of closed subgroups of $G$ into itself, or equivalently if for every topologically finitely generated closed subgroup $H \le G$ and every $x \in G$, the relation $x^p \in \Phi(H)$ implies $x \in H$. In his study of directed graphs, Frattini-resistance, and maximal pro-$p$ Galois groups, Claudio Quadrelli conjectured (Conjecture 1.4, and in upper-unitriangular form Conjecture 7.3) that the continuous $\mathbb{Z}/p\mathbb{Z}$-cohomology of every Frattini-resistant pro-$p$ group contains no essential triple Massey products. We refute both conjectures for every odd prime $p$. Specifically, let $G_p = \langle a, b, t \mid [[a, b], t] = 1 \rangle_{\mathrm{pro}\text{-}p}$ be the one-relator commutator-centralizer pro-$p$ HNN extension of a two-generator free pro-$p$ group. We establish a general local twisted modulo-$p^2$ character-lifting criterion for Frattini-resistance at odd primes and prove a finite groupoid twisted wreath-product lifting theorem for commutator-centralizer quotients via linear duality over $\mathbb{Z}/p\mathbb{Z}$, summation by parts with carry cancellation, and an explicit commutator-invariant coboundary orientation. Together with a sharp $p = 2$ obstruction, this shows that $G_p$ is Frattini-resistant if and only if $p \ne 2$. On the other hand, all cup products in $H^1(G_p, \mathbb{Z}/p\mathbb{Z})$ vanish, a triple Massey product $\langle \alpha_1, \alpha_2, \alpha_3 \rangle$ vanishes if and only if $(\alpha_1(a)\alpha_2(b) - \alpha_1(b)\alpha_2(a))\alpha_3(t) = \alpha_1(t)(\alpha_2(a)\alpha_3(b) - \alpha_2(b)\alpha_3(a))$, and exactly $p^4(p - 1)^3(p + 1)^2$ of the $p^9$ character triples on $G_p$ are essential. We further show that $G_p$ is neither absolutely torsion-free nor globally $1$-cyclotomic, that $G_p \times \mathbb{Z}_p$ fails to be Frattini-resistant (with a general converse restoring $p$-torsion-free abelianizations), that the two-generator degeneration $\langle a, b \mid [[a, b], b] = 1 \rangle_{\mathrm{pro}\text{-}p}$ fails to be Frattini-resistant for every prime $p$, and that the free pro-$p$ products $G_p \amalg_{\mathrm{pro}\text{-}p} F_p(k)$ yield pairwise non-isomorphic counterexamples in every minimal generator rank $k + 3 \ge 3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Quadrelli's conjectures}
+
+A central program in modern Galois cohomology seeks purely group-theoretic restrictions characterizing the pro-$p$ groups that occur as maximal pro-$p$ Galois groups $G_K(p)$ of fields $K$ containing a primitive $p$-th root of unity; see \cite{Quadrelli2024,Quadrelli2025,SnopceTanushevski2020,SnopceZalesskii2022}. Two prominent classes of restrictions arise from distinct structural layers of $G_K(p)$: the subgroup-lattice behavior of the Frattini operator, introduced by Ilir Snopce and Slobodan Tanushevski \cite{SnopceTanushevski2020,SnopceTanushevski2023}, and the vanishing of essential triple Massey products in continuous $\mathbb{Z}/p\mathbb{Z}$-cohomology, pioneered in the Galois setting by J\'an Min\'a\v{c} and Nguy\^en Duy T\^an \cite{MinacTan2017} and proved unconditionally for all fields containing a primitive $p$-th root of unity by Ido Efrat and Eliyahu Matzri \cite{EfratMatzri2017}.
+
+Throughout this paper, let $p$ be a prime, and let $G$ be a pro-$p$ group (a compact, Hausdorff, totally disconnected topological group every quotient of which by an open normal subgroup is a finite $p$-group \cite{RibesZalesskii2010}). We write $[x, y] = x y x^{-1} y^{-1}$ for group commutators. For any closed subgroup $H \le G$, its Frattini subgroup is
+
+\begin{equation*}
+\Phi(H) = \overline{H^p [H, H]} \le H, \tag{1}
+\end{equation*}
+
+the closed subgroup topologically generated by all $p$-th powers $h^p$ ($h \in H$) and all commutators $[h_1, h_2]$ ($h_1, h_2 \in H$). Following Snopce and Tanushevski \cite{SnopceTanushevski2020,SnopceTanushevski2023} and Claudio Quadrelli \cite{Quadrelli2025}, $G$ is called \emph{Frattini-resistant} (originally termed \emph{Frattini-injective} in \cite{SnopceTanushevski2020}) if distinct closed subgroups of $G$ have distinct Frattini subgroups, or equivalently if the poset relation $\Phi(H_1) \le \Phi(H_2)$ implies $H_1 \le H_2$ for all closed subgroups $H_1, H_2 \le G$. By Proposition~2.3 of \cite{Quadrelli2025} (proved in full in Proposition~2.1 below), this poset-embedding condition is equivalent to the root criterion that for every finite subset $S \subseteq G$ and every $x \in G$, writing $H = \overline{\langle S \rangle}$,
+
+\begin{equation*}
+x^p \in \Phi(H) \implies x \in H. \tag{2}
+\end{equation*}
+
+Every maximal pro-$p$ Galois group of a field containing a primitive $p$-th root of unity (and a square root of $-1$ when $p = 2$), as well as every $1$-cyclotomic pro-$p$ group (also known as a $1$-smooth pro-$p$ group; see \cite{Quadrelli2024,Quadrelli2025}), is Frattini-resistant; the class also includes all torsion-free pro-$p$ groups satisfying Tilmann W\"urfel's absolute torsion-freeness condition \cite{Wurfel1985} (every closed subgroup $H$ has torsion-free abelianization $H / \overline{[H, H]}$), though it is strictly narrower than general torsion-free pro-$p$ groups and strictly restricts right-angled Artin pro-$p$ groups \cite{Quadrelli2025,SnopceZalesskii2022}.
+
+On the cohomological side, let $\mathbb{U}_n(\mathbb{Z}/p\mathbb{Z})$ denote the finite $p$-group of upper-unitriangular $n \times n$ matrices over the discrete field $\mathbb{Z}/p\mathbb{Z}$, and identify $H^1(G, \mathbb{Z}/p\mathbb{Z})$ with the space of continuous homomorphisms $\alpha : G \to \mathbb{Z}/p\mathbb{Z}$ (where $\mathbb{Z}/p\mathbb{Z}$ is written additively). By William G. Dwyer's classical correspondence \cite{Dwyer1975} (developed for profinite groups by Ido Efrat \cite{Efrat2014}), for continuous homomorphisms $\alpha_1, \alpha_2, \alpha_3 : G \to \mathbb{Z}/p\mathbb{Z}$:
+
+\begin{itemize}
+
+\item the cup product $\alpha_1 \smile \alpha_2 \in H^2(G, \mathbb{Z}/p\mathbb{Z})$ vanishes if and only if there exists a continuous map $f : G \to \mathbb{Z}/p\mathbb{Z}$ satisfying the second-superdiagonal identity
+
+\begin{equation*}
+f(x y) = f(x) + f(y) + \alpha_1(x) \alpha_2(y) \qquad (x, y \in G), \tag{3}
+\end{equation*}
+
+that is, $(\alpha_1, \alpha_2)$ lifts to a continuous homomorphism $G \to \mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$;
+- the triple Massey product $\langle \alpha_1, \alpha_2, \alpha_3 \rangle$ is defined (non-empty) if and only if both $\alpha_1 \smile \alpha_2 = 0$ and $\alpha_2 \smile \alpha_3 = 0$, and it vanishes (contains $0 \in H^2(G, \mathbb{Z}/p\mathbb{Z})$) if and only if there exist continuous maps $f, g, h : G \to \mathbb{Z}/p\mathbb{Z}$ such that $f$ satisfies (3) for $(\alpha_1, \alpha_2)$, $g$ satisfies (3) for $(\alpha_2, \alpha_3)$, and $h$ satisfies the corner identity
+
+\begin{equation*}
+h(x y) = h(x) + h(y) + \alpha_1(x) g(y) + f(x) \alpha_3(y) \qquad (x, y \in G), \tag{4}
+\end{equation*}
+
+meaning that $(\alpha_1, \alpha_2, \alpha_3)$ extends to a continuous homomorphism $G \to \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ with superdiagonal $(\alpha_1, \alpha_2, \alpha_3)$, second superdiagonal $(f, g)$, and $(1, 4)$-entry $h$.
+
+\end{itemize}
+
+A triple Massey product is \emph{essential} if it is non-empty and does not contain $0$. Alexander Merkurjev and Federico Scavia proved (Theorem~1.3 of \cite{MerkurjevScavia2025}) that every $1$-cyclotomic pro-$p$ group satisfies the triple Massey vanishing property (while fourfold Massey products can be essential even for $1$-cyclotomic pro-$p$ groups \cite{MerkurjevScavia2025}). In \emph{Directed graphs, Frattini-resistance, and maximal pro-$p$ Galois groups} \cite{Quadrelli2025} (preprint posted March 31, 2024, revised December 13, 2024; published in \emph{Journal of Pure and Applied Algebra} \textbf{229} (2025), Paper No. 107857), Quadrelli observed that the groups previously known to admit essential triple Massey products fail to be Frattini-resistant and proposed Conjecture~1.4: for every prime $p$ and every Frattini-resistant pro-$p$ group $G$, there are no essential triple Massey products in the $\mathbb{Z}/p\mathbb{Z}$-cohomology of $G$. In Section~7.2 of \cite{Quadrelli2025}, Quadrelli restated Conjecture~1.4 in pure upper-unitriangular form as Conjecture~7.3 (and discussed its relation to $1$-cyclotomicity and higher Massey products in Remark~7.4): for every prime $p$, every Frattini-resistant pro-$p$ group $G$, and all continuous homomorphisms $\alpha_1, \alpha_2, \alpha_3 : G \to \mathbb{Z}/p\mathbb{Z}$ admitting continuous second-superdiagonal maps for $(\alpha_1, \alpha_2)$ and $(\alpha_2, \alpha_3)$, there exist continuous maps $f, g, h : G \to \mathbb{Z}/p\mathbb{Z}$ satisfying (3) for $(\alpha_1, \alpha_2)$ and $(\alpha_2, \alpha_3)$ together with (4).
+
+\subsection{Main results}
+
+We resolve Conjectures 1.4 and 7.3 of Quadrelli \cite{Quadrelli2025} in the negative for every odd prime $p$ (and thereby also refute the all-$n \ge 3$ Massey generalization discussed in Remark~7.4 of \cite{Quadrelli2025}). For every prime $p$, consider the one-relator pro-$p$ group
+
+\begin{equation*}
+G_p = \langle a, b, t \mid [[a, b], t] = 1 \rangle_{\mathrm{pro}\text{-}p}, \tag{5}
+\end{equation*}
+
+which is the pro-$p$ HNN extension of the free pro-$p$ group on $\{a, b\}$ with stable letter $t$ centralizing the commutator $u = [a, b]$ (equivalently, the one-relator pro-$p$ group defined by the simplest length-$3$ commutator-centralizer relation of Borromean type). Explicitly, we construct $G_p$ from first principles as the projective limit of $F_3 / N$ over all normal subgroups $N$ of the discrete free group $F_3 = \langle e_0, e_1, e_2 \rangle$ such that $[[e_0, e_1], e_2] \in N$ and $F_3 / N$ is a finite $p$-group.
+
+\begin{theorem}[{All-odd-prime refutation of Conjectures 1.4 and 7.3}]
+
+For every prime $p$, $G_p$ is a compact, Hausdorff, totally disconnected pro-$p$ group satisfying the following properties:
+
+\begin{enumerate}
+
+\item \textup{(Sharp prime-parity dichotomy)} $G_p$ is Frattini-resistant if and only if $p \ne 2$.
+
+\item \textup{(Cup-product triviality and determinantal Massey classification)} Every cup product $\alpha_1 \smile \alpha_2$ of continuous homomorphisms $\alpha_1, \alpha_2 : G_p \to \mathbb{Z}/p\mathbb{Z}$ vanishes. A triple $(\alpha_1, \alpha_2, \alpha_3) \in H^1(G_p, \mathbb{Z}/p\mathbb{Z})^3$ has vanishing triple Massey product if and only if
+
+\begin{equation*}
+(\alpha_1(a)\alpha_2(b) - \alpha_1(b)\alpha_2(a))\alpha_3(t) = \alpha_1(t)(\alpha_2(a)\alpha_3(b) - \alpha_2(b)\alpha_3(a)). \tag{6}
+\end{equation*}
+
+\item \textup{(Exact count of essential triples)} The space $H^1(G_p, \mathbb{Z}/p\mathbb{Z})^3$ has cardinality $p^9$, and the exact number of triples $(\alpha_1, \alpha_2, \alpha_3)$ whose triple Massey product is essential is
+
+\begin{equation*}
+E(p) = p^4 (p - 1)^3 (p + 1)^2. \tag{7}
+\end{equation*}
+
+\end{enumerate}
+
+In particular, taking the dual basis $(\alpha, \beta, \tau)$ of $(a, b, t)$, the triple Massey product $\langle \alpha, \beta, \tau \rangle$ is essential on the Frattini-resistant pro-$p$ group $G_p$ for every odd prime $p \ge 3$ (and at $p = 3$ specifically, yielding the immediate counterexample to Conjectures 1.4 and 7.3 of \cite{Quadrelli2025}).
+
+\end{theorem}
+
+The conceptual mechanism explaining why $G_p$ escapes the Merkurjev--Scavia theorem \cite{MerkurjevScavia2025} while remaining Frattini-resistant for every odd prime $p$ is a precise distinction between \emph{global} and \emph{local} $1$-cyclotomicity. Write $\iota_p : \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}/p^2\mathbb{Z}$ for the injective additive map $\iota_p(\bar{m}) = p m \bmod p^2$ and $\pi_p : \mathbb{Z}/p^2\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z}$ for reduction modulo $p$. Given a subgroup $K \le G$ and a continuous homomorphism $\chi : K \to \mathbb{Z}/p\mathbb{Z}$, a \emph{twisted modulo-$p^2$ lift} of $\chi$ on $K$ is a pair $(\beta, \xi)$ of continuous maps $\beta : K \to \mathbb{Z}/p\mathbb{Z}$ and $\xi : K \to \mathbb{Z}/p^2\mathbb{Z}$ such that $\beta$ is an additive homomorphism, $\pi_p(\xi(x)) = \chi(x)$ for all $x \in K$, and
+
+\begin{equation*}
+\xi(x y) = \xi(x) + \xi(y) + \iota_p(\beta(x)\chi(y)) \qquad (x, y \in K). \tag{8}
+\end{equation*}
+
+The identity (8) says exactly that $x \mapsto (1 + p\,\beta(x), \xi(x))$ is a continuous homomorphism from $K$ into the finite $p$-group $(1 + p(\mathbb{Z}/p^2\mathbb{Z})) \ltimes \mathbb{Z}/p^2\mathbb{Z}$ of order $p^3$, that is, a continuous $1$-cocycle on $K$ with values in the twisted Kummer module $\mathbb{Z}/p^2\mathbb{Z}(1)$ oriented by $\beta$. For an odd prime $p$, every $1$-cyclotomic pro-$p$ group $G$ carries a single globally defined cyclotomic orientation $G \to 1 + p\mathbb{Z}_p$ lifting twisted cocycles to every modulo-$p^n$ level on all closed subgroups \cite{Quadrelli2024,Quadrelli2025} (so at level $n = 2$, its modulo-$p^2$ reduction induces a \emph{single globally defined} character $\beta : G \to \mathbb{Z}/p\mathbb{Z}$ satisfying (8) simultaneously for all open subgroups $K \le G$ and all $\chi \in H^1(K, \mathbb{Z}/p\mathbb{Z})$), in which case Merkurjev and Scavia \cite{MerkurjevScavia2025} prove triple Massey vanishing. Our next two theorems show that Frattini-resistance at odd primes requires only \emph{local} orientations $\beta_K : K \to \mathbb{Z}/p\mathbb{Z}$ that may vary with $(K, \chi)$, and that every commutator-centralizer quotient satisfies this local lifting property unconditionally.
+
+\begin{theorem}[{Local twisted modulo-$p^2$ character-lifting criterion}]
+
+Let $p$ be an odd prime and let $G$ be a pro-$p$ group. Suppose that for every open subgroup $K \le G$ and every continuous homomorphism $\chi : K \to \mathbb{Z}/p\mathbb{Z}$, there exists a continuous twisted modulo-$p^2$ lift $(\beta, \xi)$ of $\chi$ on $K$ in the sense of (8). Then $G$ is Frattini-resistant.
+
+\end{theorem}
+
+Notice that Theorem~1.2 is strictly false for $p = 2$: when $x \in K$ has $\beta(x) = \chi(x) = 1$, iteration of (8) gives $\xi(x^2) = 2\xi(x) + 2 = 0$ in $\mathbb{Z}/4\mathbb{Z}$ even when $\chi(x) = 1$, because $\binom{2}{2} = 1$ is not divisible by $2$, whereas for every odd prime $p$ the binomial sum $\sum_{j=0}^{p-1} j = p(p - 1)/2$ is divisible by $p$ and hence $\xi(x^p) = p\,\xi(x) = \iota_p(\chi(x))$ for every $x \in K$ regardless of $\beta(x)$.
+
+\begin{theorem}[{Finite groupoid twisted wreath-product lifting theorem}]
+
+Let $p$ be any prime, let $Q$ be a finite $p$-group, let $K \le Q$ be any subgroup, and let $\chi : K \to \mathbb{Z}/p\mathbb{Z}$ be any homomorphism. Let $\varphi : I \to Q$ be any map indexed by a set $I$ containing pairwise distinct elements $i_0, i_1, i_2$ with $[[\varphi(i_0), \varphi(i_1)], \varphi(i_2)] = 1$. Then there exist a finite $p$-group $W$, a homomorphism $\pi_W : W \to Q$, a map $\psi : I \to W$ satisfying $\pi_W(\psi(i)) = \varphi(i)$ for all $i \in I$ and $[[\psi(i_0), \psi(i_1)], \psi(i_2)] = 1$, and maps $\beta : \pi_W^{-1}(K) \to \mathbb{Z}/p\mathbb{Z}$ and $\xi : \pi_W^{-1}(K) \to \mathbb{Z}/p^2\mathbb{Z}$ forming a twisted modulo-$p^2$ lift of $\chi \circ \pi_W|_{\pi_W^{-1}(K)}$.
+
+\end{theorem}
+
+Notice that Theorem~1.3 itself holds for \emph{every} prime $p$, including $p = 2$; the failure of Frattini-resistance for $G_2$ arises exclusively at the binomial threshold of Theorem~1.2.
+
+Our third collection of results pins down the exact position of $G_p$ within the hierarchy of Galois-theoretic pro-$p$ group properties and establishes the sharpness of every hypothesis in Theorem~1.1.
+
+\begin{theorem}[{Structural separation, direct products, degeneration, and higher ranks}]
+\leavevmode
+\begin{enumerate}
+
+\item \textup{(Failure of absolute torsion-freeness and of global twisted lifting)} For every odd prime $p$, $G_p$ possesses a normal open subgroup $K_p$ of index $p^2$ and a continuous homomorphism $\chi_0 : K_p \to \mathbb{Z}/p\mathbb{Z}$ such that $z = [a^p, b] \in K_p$ satisfies $\chi_0(z) = 1$, $z \notin \overline{[K_p, K_p]}$, and $z^p \in \overline{[K_p, K_p]}$; moreover, $\chi_0$ admits no twisted modulo-$p^2$ lift whose orientation $\beta_K$ is the restriction of a global continuous homomorphism $\beta : G_p \to \mathbb{Z}/p\mathbb{Z}$, whereas $\chi_0$ does admit a local continuous twisted modulo-$p^2$ lift $(\beta_K, \xi)$ on $K_p$. Consequently, $G_p$ is neither absolutely torsion-free in the sense of W\"urfel \cite{Wurfel1985} nor $1$-cyclotomic (even allowing $\beta$ to vary with $(K, \chi)$ among globally defined characters).
+
+\item \textup{(Direct-product collapse and converse restoration)} For every odd prime $p$, the free procyclic pro-$p$ group $\mathbb{Z}_p$ is Frattini-resistant and $G_p$ is Frattini-resistant, yet the direct product $G_p \times \mathbb{Z}_p$ is not Frattini-resistant (cf. Snopce and Tanushevski \cite{SnopceTanushevski2023}). Conversely, for every pro-$p$ group $G$, if $G \times \mathbb{Z}_p$ is Frattini-resistant, then every topologically finitely generated closed subgroup $H \le G$ has $p$-torsion-free abelianization: $x \in H$ and $x^p \in \overline{[H, H]}$ imply $x \in \overline{[H, H]}$.
+
+\item \textup{(Sharpness against generator identification)} For every prime $p$ (both $p = 2$ and odd $p$), the two-generator pro-$p$ group $B_p = \langle a, b \mid [[a, b], b] = 1 \rangle_{\mathrm{pro}\text{-}p}$ obtained from $G_p$ by identifying $t$ with $b$ carries an essential triple Massey product $\langle \alpha_0, \alpha_1, \alpha_1 \rangle$ and fails to be Frattini-resistant.
+
+\item \textup{(Infinite family across all ranks $\ge 3$)} For every prime $p$ and every integer $k \ge 0$, consider the one-relator pro-$p$ group $G_{p, k} = \langle e_0, \dots, e_{k+2} \mid [[e_0, e_1], e_2] = 1 \rangle_{\mathrm{pro}\text{-}p} \cong G_p \amalg_{\mathrm{pro}\text{-}p} F_p(k)$. Then $G_{p, k}$ is a pro-$p$ group with $|H^1(G_{p, k}, \mathbb{Z}/p\mathbb{Z})| = p^{k+3}$ carrying an essential triple Massey product, $G_{p, k}$ is Frattini-resistant if and only if $p \ne 2$, and for $0 \le k_1 < k_2$ there is no continuous surjective homomorphism $G_{p, k_1} \to G_{p, k_2}$; in particular, for every odd prime $p$, $\{G_{p, k}\}_{k \ge 0}$ is a sequence of pairwise non-isomorphic Frattini-resistant counterexamples to Conjectures 1.4 and 7.3 of \cite{Quadrelli2025}.
+
+\end{enumerate}
+
+\end{theorem}
+
+Table~1 records the exact triple Massey counts on $G_p$, the proportion $E(p)/p^9 = (p - 1)^3(p + 1)^2/p^5$ of essential triples (which converges to $1$ with deficit $p^{-1} + O(p^{-2})$ as $p \to \infty$), the Frattini-resistance status of $G_p$, and the orders of the auxiliary finite $p$-groups $Q_p$ and $D_p$ constructed in Sections 6 and 7 for the first six primes.
+
+\begin{table}[ht]
+\centering
+\caption{Exact triple Massey statistics $E(p) = p^4(p - 1)^3(p + 1)^2$ on $G_p$, Frattini-resistance dichotomy, and finite detector orders $|Q_p| = p^{p^2 + 2}$ and $|D_p| = p^{p^3 + 4}$ for $p \in \{2, 3, 5, 7, 11, 13\}$.}
+\label{tab:massey-stats}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrccc@{}}
+\hline
+$p$ & $E(p)$ & $p^9$ & $p^9 - E(p)$ & $E(p)/p^9$ & Decimal & FR & $|Q_p|$ & $|D_p|$ \\
+\hline
+$2$ & $144$ & $512$ & $368$ & $9/32$ & $0.281250$ & No & $2^{6}$ & $2^{12}$ \\
+$3$ & $10{,}368$ & $19{,}683$ & $9{,}315$ & $128/243$ & $0.526749$ & Yes & $3^{11}$ & $3^{31}$ \\
+$5$ & $1{,}440{,}000$ & $1{,}953{,}125$ & $513{,}125$ & $2304/3125$ & $0.737280$ & Yes & $5^{27}$ & $5^{129}$ \\
+$7$ & $33{,}191{,}424$ & $40{,}353{,}607$ & $7{,}162{,}183$ & $13824/16807$ & $0.822514$ & Yes & $7^{51}$ & $7^{347}$ \\
+$11$ & $2{,}108{,}304{,}000$ & $2{,}357{,}947{,}691$ & $249{,}643{,}691$ & $144000/161051$ & $0.894127$ & Yes & $11^{123}$ & $11^{1335}$ \\
+$13$ & $9{,}673{,}267{,}968$ & $10{,}604{,}499{,}373$ & $931{,}231{,}405$ & $338688/371293$ & $0.912185$ & Yes & $13^{171}$ & $13^{2201}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+The remainder of the paper is completely self-contained and relies on no external theorems beyond basic group theory, point-set topology, and arithmetic modulo $p$ and $p^2$. Section~2 establishes foundational properties of Frattini-resistance and proves Theorem~1.2. Section~3 proves the finite groupoid twisted wreath-product lifting theorem (Theorem~1.3). Section~4 constructs projective-limit pro-$p$ presentations and proves the sharp parity dichotomy Theorem~1.1(1). Section~5 proves the cohomological classification and exact counting formulas of Theorem~1.1(2)--(3) and deduces the refutation of Conjectures 1.4 and 7.3. Section~6 proves Theorem~1.4(1)--(2) and exhibits an explicit closed-form local twisted modulo-$p^2$ lift of $\chi_0$ on $K_p$. Section~7 proves Theorem~1.4(3)--(4) and summarizes the structural landscape in Table~2. Section~8 records the accompanying formal verification.
+
+\section{Frattini-Resistance and Local Twisted Character Lifting}
+
+\subsection{Poset equivalence, torsion-freeness, and open normal bases}
+
+Let $G$ be a compact, Hausdorff, totally disconnected topological group and let $p$ be a prime. For any subgroup $H \le G$, define $\Phi(H) = \overline{\langle \{h^p : h \in H\} \cup \{[h_1, h_2] : h_1, h_2 \in H\} \rangle}$. Clearly $\Phi(H)$ is closed, $H_1 \le H_2$ implies $\Phi(H_1) \le \Phi(H_2)$, and when $H$ is closed one has $\Phi(H) \le H$. Moreover, $\Phi(H)$ is normalized by $H$ (since conjugation by $h \in H$ preserves both generating sets and is a homeomorphism).
+
+\begin{proposition}[{Equivalence with poset embedding and basic heredity}]
+
+Let $G$ be a Hausdorff topological group and let $p \ge 0$ be an integer.
+
+\begin{enumerate}
+
+\item The root criterion (2) holds if and only if for all finite subsets $S_1, S_2 \subseteq G$, writing $H_i = \overline{\langle S_i \rangle}$, one has $\Phi(H_1) \le \Phi(H_2) \iff H_1 \le H_2$ (that is, $H \mapsto \Phi(H)$ embeds the poset of topologically finitely generated closed subgroups of $G$ into the subgroup lattice of $G$).
+
+\item Assuming (2) holds, $G$ has trivial $p$-power torsion ($x^{p^k} = 1$ with $k \ge 0$ implies $x = 1$; when $p$ is prime and $G$ is a pro-$p$ group, $G$ is torsion-free), and every subgroup $K \le G$ equipped with the subspace topology also satisfies (2).
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+
+(1) Since $H_1 \le H_2$ always implies $\Phi(H_1) \le \Phi(H_2)$, only the reverse implication requires proof. Assume (2), let $S_1, S_2 \subseteq G$ be finite with $\Phi(H_1) \le \Phi(H_2)$, and take any $x \in H_1$. Then $x^p \in \Phi(H_1) \le \Phi(H_2)$, so (2) applied to $S_2$ yields $x \in H_2$; hence $H_1 \le H_2$.
+
+Conversely, assume $\Phi(\overline{\langle S_1 \rangle}) \le \Phi(\overline{\langle S_2 \rangle}) \implies \overline{\langle S_1 \rangle} \le \overline{\langle S_2 \rangle}$ for all finite $S_1, S_2 \subseteq G$. Given a finite subset $S \subseteq G$, set $H = \overline{\langle S \rangle}$, let $x \in G$ satisfy $x^p \in \Phi(H)$, and put $H_1 = \overline{\langle x \rangle}$. Because $G$ is Hausdorff and multiplication is continuous, for each $a \in \langle x \rangle$ the closed set $\{b \in G : a b = b a\}$ contains $\langle x \rangle$ and hence $H_1$; then for each $b \in H_1$ the closed set $\{a \in G : a b = b a\}$ contains $\langle x \rangle$ and hence $H_1$, so $H_1$ is abelian and all commutators in $H_1$ equal $1 \in \Phi(H)$. Moreover, the closed set $\{a \in G : a^p \in \Phi(H)\}$ contains every $x^m$ ($m \in \mathbb{Z}$) since $(x^m)^p = (x^p)^m \in \Phi(H)$, hence contains $H_1$. As $\Phi(H)$ is closed, $\Phi(H_1) \le \Phi(H)$, so the hypothesis applied to $S_1 = \{x\}$ and $S_2 = S$ gives $x \in H_1 \le H$. (When $G$ is a compact Hausdorff pro-$p$ group and $p$ is prime, the poset-embedding property extends from topologically finitely generated closed subgroups to all closed subgroups by compactness \cite{Quadrelli2025,SnopceTanushevski2020}.)
+
+(2) Since $G$ is Hausdorff, taking $S = \emptyset$ gives $H = \overline{\{1\}} = \{1\}$ and $\Phi(H) = \{1\}$. We prove $x^{p^k} = 1 \implies x = 1$ by induction on $k \ge 0$. The base $k = 0$ is immediate; for $k + 1$, writing $(x^{p^k})^p = x^{p^{k+1}} = 1 \in \Phi(\{1\})$ gives $x^{p^k} \in \{1\}$ by (2), and the induction hypothesis gives $x = 1$. If in addition $p$ is prime, $G$ is a pro-$p$ group, and $x^n = 1$ with $n \ge 1$, write $n = p^k m$ with $p \nmid m$. For every open normal subgroup $N \trianglelefteq G$, the image of $x^{p^k}$ in the finite $p$-group $G / N$ has order dividing both $m$ and a power of $p$, hence equal to $1$, so $x^{p^k} \in N$; intersecting over all open normal subgroups $N$ (Lemma~2.2(1)) yields $x^{p^k} = 1$ and thus $x = 1$. Finally, let $K \le G$ be any subgroup with the subspace topology, let $S \subseteq K$ be finite, and let $x \in K$ satisfy $x^p \in \Phi_K(H_K)$, where $H_K = \overline{\langle S \rangle}_K$. For any subset $A \subseteq K$, its closure in $K$ equals $K \cap \overline{A}$. Thus $H_K = K \cap H$ for $H = \overline{\langle S \rangle}$, and monotonicity gives $\Phi_K(H_K) \subseteq \Phi(H)$, so $x^p \in \Phi(H)$; by (2) in $G$ we obtain $x \in K \cap H = H_K$.
+
+\end{proof}
+
+We recall the elementary construction of a neighborhood basis of $1$ consisting of open normal subgroups in any compact, Hausdorff, totally disconnected topological group $G$, proved directly without appealing to external structure theorems.
+
+\begin{lemma}[{Open normal neighborhood basis and finite pro-$p$ properties}]
+
+Let $G$ be a compact, Hausdorff, totally disconnected topological group.
+
+\begin{enumerate}
+
+\item Every neighborhood $U$ of $1$ in $G$ contains an open normal subgroup $N \trianglelefteq G$, and $G / N$ is finite.
+
+\item Every open subgroup $K \le G$ contains an open normal subgroup $N \trianglelefteq G$, is closed, and has finite index in $G$.
+
+\item Assume $G$ is a pro-$p$ group and $p$ is prime. For every closed subgroup $H \le G$ and every proper open subgroup $U < H$ (that is, $U = H \cap V$ for an open subgroup $V \le G$ with $H \not\le V$), there exists an open subgroup $M \le G$ such that $U \le H \cap M < H$, $H \cap M$ is normal of index $p$ in $H$, and $\Phi(H) \le H \cap M$. Consequently, for every $g \in H \setminus \Phi(H)$, there exists a continuous surjective homomorphism $\chi : H \to \mathbb{Z}/p\mathbb{Z}$ with $\chi(g) \ne 0$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+
+(1) In a compact Hausdorff totally disconnected space, the clopen neighborhoods of $1$ form a neighborhood basis: the intersection $C$ of all clopen sets containing $1$ is connected (if $C = A \sqcup B$ with $A, B$ disjoint closed in $C$, hence closed in $G$, normality of the compact Hausdorff space $G$ separates $A$ and $B$ by disjoint open sets $V_A, V_B$; by compactness, a finite intersection $W$ of clopen sets containing $1$ lies in $V_A \cup V_B$, and then $W \cap V_A = W \setminus V_B$ is clopen in $G$, forcing $C \subseteq V_A$ or $C \subseteq V_B$), hence $C = \{1\}$; compactness then gives a clopen set $W$ with $1 \in W \subseteq U$. Next convert $W$ to an open subgroup by setting $S = \{g \in G : W g \subseteq W\}$. Clearly $1 \in S$, and $g_1, g_2 \in S$ implies $W g_1 g_2 \subseteq W g_2 \subseteq W$, so $S$ is a submonoid. To see that $S$ is open, take any $g \in S$; for each $w \in W$, continuity of multiplication at $(w, g) \in W \times G$ gives open neighborhoods $A_w$ of $w$ and $B_w$ of $g$ with $A_w B_w \subseteq W$, and covering the compact set $W$ by finitely many $A_{w_1}, \dots, A_{w_s}$ yields the open neighborhood $\bigcap_{j=1}^s B_{w_j}$ of $g$ inside $S$. Hence $K = S \cap S^{-1} = \{g \in G : W g = W\}$ is an open subgroup of $G$, and every $g \in K$ satisfies $g = 1 \cdot g \in W g = W \subseteq U$. Finally, set $N = \bigcap_{g \in G} g K g^{-1}$. Clearly $N$ is a normal subgroup contained in $K \subseteq U$. Since $K$ is open, for each $g \in G$ continuity of $(x, y) \mapsto x y x^{-1}$ at $(g, 1)$ gives open neighborhoods $O_g$ of $g$ and $V_g$ of $1$ with $O_g V_g O_g^{-1} \subseteq K$; covering compact $G$ by finitely many $O_{g_1}, \dots, O_{g_r}$ puts the open neighborhood $\bigcap_{j=1}^r V_{g_j}$ of $1$ inside $N$, so $N$ is open. Compactness of $G$ covers $G$ by finitely many disjoint open cosets of $N$, so $G / N$ is finite.
+
+(2) Apply (1) to $U = K$; then $K$ is a union of cosets of $N$ (so both $K$ and $K^{\mathrm{c}}$ are open) and $[G : K] \le [G : N] < \infty$.
+
+(3) Pick an open normal subgroup $N \trianglelefteq G$ with $N \le V$. Let $q : G \to G / N$ be the quotient homomorphism; then $P = q(H)$ is a finite $p$-group and $R = q(H \cap V)$ is a proper subgroup of $P$ (since $N \le V$). Every proper subgroup $R$ of a finite $p$-group $P$ is strictly contained in its normalizer $N_P(R)$: letting $R$ act by left multiplication on $P / R$ (of size $[P : R] = p^m$ with $m \ge 1$), every $R$-orbit has size dividing $|R|$, hence equal to $1$ or divisible by $p$; since $p \mid |P / R|$ and the fixed point $1 R$ exists, there are at least $p \ge 2$ fixed points, and any fixed point $g R \ne 1 R$ gives $g \in N_P(R) \setminus R$. By induction on $[P : R]$, choose a maximal proper subgroup $M_0 < P$ containing $R$; then $N_P(M_0) > M_0$ forces $M_0 \trianglelefteq P$, and $P / M_0$ is a finite $p$-group without nontrivial proper subgroups, hence cyclic of order $p$. Setting $M = q^{-1}(M_0)$ yields an open subgroup of $G$ such that $H \cap M$ is normal of index $p$ in $H$ and contains $U = H \cap V$. In $H / (H \cap M) \cong P / M_0 \cong \mathbb{Z}/p\mathbb{Z}$, all $p$-th powers and commutators vanish, and $H \cap M$ is closed, so $\Phi(H) \le H \cap M$. Finally, if $g \in H \setminus \Phi(H)$, choose by (1) an open normal subgroup $N \trianglelefteq G$ with $g \notin \Phi(H) N$; applying the preceding step to the open subgroup $V = \Phi(H) N$ gives an index-$p$ open normal subgroup $H \cap M \trianglelefteq H$ with $g \notin H \cap M$, and an isomorphism $H / (H \cap M) \cong \mathbb{Z}/p\mathbb{Z}$ yields a continuous surjective homomorphism $\chi : H \to \mathbb{Z}/p\mathbb{Z}$ with $\chi(g) \ne 0$.
+
+\end{proof}
+
+\subsection{Proof of the local twisted modulo-\texorpdfstring{$p^2$}{p-squared} lifting criterion}
+
+We begin by recording the exact binomial and commutator identities satisfied by any twisted modulo-$p^2$ lift.
+
+\begin{lemma}[{Power and commutator laws for twisted lifts}]
+
+Let $p$ be an odd prime, let $K$ be a group, let $\chi, \beta : K \to \mathbb{Z}/p\mathbb{Z}$ be homomorphisms, and let $\xi : K \to \mathbb{Z}/p^2\mathbb{Z}$ satisfy $\pi_p(\xi(x)) = \chi(x)$ and (8).
+
+\begin{enumerate}
+
+\item We have $\xi(1) = 0$ and $\xi(x^{-1}) = -\xi(x) + \iota_p(\beta(x)\chi(x))$ for every $x \in K$.
+
+\item For every $x \in K$ and every integer $n \ge 0$, writing $\binom{n}{2} = n(n - 1)/2$,
+
+\begin{equation*}
+\xi(x^n) = n\,\xi(x) + \iota_p\left(\overline{\binom{n}{2}}\,\beta(x)\chi(x)\right). \tag{9}
+\end{equation*}
+
+In particular, since $p$ is odd, $p \mid \binom{p}{2}$ and therefore $\xi(x^p) = p\,\xi(x) = \iota_p(\chi(x))$ for every $x \in K$.\textup{
+3. }For all $x, y \in K$,
+
+\begin{equation*}
+\xi([x, y]) = \iota_p(\beta(x)\chi(y) - \beta(y)\chi(x)). \tag{10}
+\end{equation*}
+
+In particular, if $H \le K$ is any subgroup with $H \subseteq \ker(\chi)$, then $\xi([h_1, h_2]) = 0$ and $\xi(h^p) = 0$ for all $h, h_1, h_2 \in H$; if moreover $K$ is a topological group and $\xi$ is continuous, then $\xi$ vanishes identically on $\Phi(H)$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+
+First observe that $\iota_p : \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}/p^2\mathbb{Z}$ is well defined (if $m_1 \equiv m_2 \pmod p$ then $p m_1 \equiv p m_2 \pmod{p^2}$), additive, and injective (if $p^2 \mid p m$ then $p \mid m$), obeys $\pi_p \circ \iota_p = 0$, and satisfies $p z = \iota_p(\pi_p(z))$ for every $z \in \mathbb{Z}/p^2\mathbb{Z}$ (write $z = m \bmod p^2$; then $\pi_p(z) = m \bmod p$ and $\iota_p(m \bmod p) = p m \bmod p^2 = p z$).
+
+(1) Setting $x = y = 1$ in (8) and using $\chi(1) = 0$ gives $\xi(1) = 2\xi(1)$, so $\xi(1) = 0$. Setting $y = x^{-1}$ and using $\chi(x^{-1}) = -\chi(x)$ gives $0 = \xi(x) + \xi(x^{-1}) - \iota_p(\beta(x)\chi(x))$.
+
+(2) Induct on $n$. The case $n = 0$ is $\xi(1) = 0$. Assuming (9) for $n$, apply (8) to $x^n \cdot x$ using $\beta(x^n) = n\,\beta(x)$ and $\binom{n}{2} + n = \binom{n+1}{2}$:
+
+\[
+\begin{aligned}
+\xi(x^{n+1}) &= n\,\xi(x) + \iota_p\left(\overline{\binom{n}{2}}\,\beta(x)\chi(x)\right) + \xi(x) + \iota_p(n\,\beta(x)\chi(x)) \\
+&= (n + 1)\xi(x) + \iota_p\left(\overline{\binom{n+1}{2}}\,\beta(x)\chi(x)\right).
+\end{aligned}
+\]
+
+When $n = p$ is an odd prime, $(p - 1)/2$ is an integer, so $\binom{p}{2} = p \cdot \frac{p-1}{2} \equiv 0 \pmod p$. Thus $\xi(x^p) = p\,\xi(x) = \iota_p(\pi_p(\xi(x))) = \iota_p(\chi(x))$.
+
+(3) Applying (8) and (1) to $[x, y] = (x y)(x^{-1} y^{-1})$ gives
+
+\[
+\begin{aligned}
+\xi(x y) &= \xi(x) + \xi(y) + \iota_p(\beta(x)\chi(y)), \\
+\xi(x^{-1} y^{-1}) &= -\xi(x) + \iota_p(\beta(x)\chi(x)) - \xi(y) + \iota_p(\beta(y)\chi(y)) + \iota_p((-\beta(x))(-\chi(y))),
+\end{aligned}
+\]
+
+and adding $\iota_p(\beta(x y)\chi(x^{-1} y^{-1})) = -\iota_p((\beta(x) + \beta(y))(\chi(x) + \chi(y)))$ cancels every term except $\iota_p(\beta(x)\chi(y) - \beta(y)\chi(x))$, proving (10).
+
+Suppose now that $H \le K$ satisfies $H \subseteq \ker(\chi)$. Then $\xi(h^p) = \iota_p(\chi(h)) = 0$ by (2) and $\xi([h_1, h_2]) = \iota_p(0 - 0) = 0$ by (3) for all $h, h_1, h_2 \in H$. Put $Z = \{g \in K : \chi(g) = 0 \text{ and } \xi(g) = 0\}$. By (8) and (1), $Z$ is a subgroup of $K$: if $g_1, g_2 \in Z$, then $\chi(g_1 g_2) = 0$ and $\xi(g_1 g_2) = 0 + 0 + \iota_p(\beta(g_1) \cdot 0) = 0$, while $\chi(g_1^{-1}) = 0$ and $\xi(g_1^{-1}) = 0 + \iota_p(\beta(g_1) \cdot 0) = 0$. Since $Z$ contains all generators of $\Phi(H)$ and is closed when $\xi$ is continuous (note $\chi = \pi_p \circ \xi$ is also continuous), we obtain $\Phi(H) \subseteq Z \subseteq \ker(\xi)$.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.2]
+
+Let $p$ be an odd prime and let $G$ be a pro-$p$ group satisfying the local twisted modulo-$p^2$ lifting property. Suppose toward a contradiction that there exist a finite subset $S \subseteq G$ and an element $x \in G$ such that, setting $H = \overline{\langle S \rangle}$, we have $x^p \in \Phi(H)$ but $x \notin H$.
+
+Since $H$ is closed and $x \notin H$, Lemma~2.2(1) yields an open normal subgroup $N \trianglelefteq G$ such that $x \notin H N$. Write $q : G \to G / N$ for the quotient map; then $q(x) \notin q(H)$ while $q(x)^p = q(x^p) \in q(\Phi(H)) \le q(H)$. Work in the finite $p$-group $P = G / N$, let $R_0 = q(H)$, and let $T = \langle R_0, q(x) \rangle \le P$. Since $q(x) \notin R_0$, we have $R_0 < T$. By the normalizer argument of Lemma~2.2(3) applied to the finite $p$-group $T$, choose a maximal proper subgroup $M_0 < T$ containing $R_0$; then $M_0 \trianglelefteq T$ has index $p$ in $T$, and because $R_0 \le M_0$ and $T = \langle R_0, q(x) \rangle$, we must have $q(x) \notin M_0$. Set $K = q^{-1}(T)$ and $M = q^{-1}(M_0)$. Then $K$ is an open subgroup of $G$ containing both $H$ and $x$, and $M$ is a normal open subgroup of $K$ of index $p$ with $H \le M$ and $x \in K \setminus M$.
+
+Because $K / M$ is a finite group of prime order $p$, it is isomorphic to the additive group $\mathbb{Z}/p\mathbb{Z}$, giving a continuous homomorphism $\chi : K \to \mathbb{Z}/p\mathbb{Z}$ with $\ker(\chi) = M$. Thus $\chi(h) = 0$ for every $h \in H$, whereas $\chi(x) \ne 0$. By hypothesis, $\chi$ admits a continuous twisted modulo-$p^2$ lift $(\beta, \xi)$ on $K$. By Lemma~2.3(3), since $H \le K$ lies in $\ker(\chi)$ and $K$ is closed (so the closure $\Phi(H)$ lies in $H \le K$), we have $\xi(g) = 0$ for all $g \in \Phi(H)$. Since $x^p \in \Phi(H)$, this gives $\xi(x^p) = 0$. On the other hand, Lemma~2.3(2) yields $\xi(x^p) = \iota_p(\chi(x))$ because $p$ is odd. Thus $\iota_p(\chi(x)) = 0$, and injectivity of $\iota_p$ yields $\chi(x) = 0$, contradicting $\chi(x) \ne 0$.
+
+\end{proof}
+
+\section{Finite Groupoid Twisted Wreath-Product Lifting}
+
+This section proves Theorem~1.3, the algebraic core of the paper. Throughout this section, $p$ is an arbitrary prime (including $p = 2$).
+
+\subsection{Carry arithmetic and finite-dimensional linear duality}
+
+For each $z \in \mathbb{Z}/p\mathbb{Z}$, denote by $\widehat{z} \in \{0, 1, \dots, p - 1\} \subseteq \mathbb{Z}$ its canonical non-negative integer lift. For $y, z \in \mathbb{Z}/p\mathbb{Z}$, define the integer subtraction borrow $b(y, z) \in \{0, 1\}$ by $b(y, z) = 1$ if $\widehat{y} < \widehat{z}$ and $b(y, z) = 0$ if $\widehat{y} \ge \widehat{z}$. Then the exact integer identity
+
+\begin{equation*}
+\widehat{y} - \widehat{z} = \widehat{y - z} - p\,b(y, z) \tag{11}
+\end{equation*}
+
+holds for all $y, z \in \mathbb{Z}/p\mathbb{Z}$: indeed, the right-hand side is congruent to $\widehat{y} - \widehat{z}$ modulo $p$ and lies in $\{0, \dots, p - 1\}$ when $b(y, z) = 0$ (matching $\widehat{y} - \widehat{z} \in \{0, \dots, p - 1\}$) and in $\{-p, \dots, -1\}$ when $b(y, z) = 1$ (matching $\widehat{y} - \widehat{z} \in \{-(p - 1), \dots, -1\}$).
+
+\begin{lemma}[{Cyclic borrow identity and summation by parts}]
+
+Let $X$ be a finite set, let $\sigma \in \mathrm{Sym}(X)$ be a permutation, let $\lambda : X \to \mathbb{Z}/p\mathbb{Z}$ be any function, and define $\mu : X \to \mathbb{Z}/p\mathbb{Z}$ by $\mu(x) = \lambda(x) - \lambda(\sigma^{-1}(x))$.
+
+\begin{enumerate}
+
+\item For every $\sigma$-invariant subset $\mathcal{O} \subseteq X$, the integer $\sum_{x \in \mathcal{O}} \widehat{\mu(x)}$ is divisible by $p$, and
+
+\begin{equation*}
+\frac{1}{p} \sum_{x \in \mathcal{O}} \widehat{\mu(x)} = \sum_{x \in \mathcal{O}} b(\lambda(x), \lambda(\sigma^{-1}(x))). \tag{12}
+\end{equation*}
+
+\item If $\mathcal{O} \subseteq X$ is a $\sigma$-invariant subset on which a function $c : X \to \mathbb{Z}/p\mathbb{Z}$ takes a constant value $c_{\mathcal{O}} \in \mathbb{Z}/p\mathbb{Z}$, then in $\mathbb{Z}/p\mathbb{Z}$,
+
+\begin{equation*}
+\sum_{x \in \mathcal{O}} \overline{b(\lambda(x), \lambda(\sigma^{-1}(x)))}\, c(x) = c_{\mathcal{O}} \cdot \overline{\left(\frac{1}{p}\sum_{x \in \mathcal{O}} \widehat{\mu(x)}\right)}. \tag{13}
+\end{equation*}
+
+\item For any functions $f, g : X \to \mathbb{Z}$,
+
+\begin{equation*}
+\sum_{x \in X} \bigl(f(x) - f(\sigma^{-1}(x))\bigr) g(x) = \sum_{x \in X} f(x) \bigl(g(x) - g(\sigma(x))\bigr). \tag{14}
+\end{equation*}
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+
+(1) Summing (11) with $y = \lambda(x)$ and $z = \lambda(\sigma^{-1}(x))$ over $x \in \mathcal{O}$ yields
+
+\[
+\sum_{x \in \mathcal{O}} \bigl(\widehat{\lambda(x)} - \widehat{\lambda(\sigma^{-1}(x))}\bigr) = \sum_{x \in \mathcal{O}} \widehat{\mu(x)} - p \sum_{x \in \mathcal{O}} b(\lambda(x), \lambda(\sigma^{-1}(x))).
+\]
+
+Since $\sigma^{-1}$ restricts to a bijection $\mathcal{O} \to \mathcal{O}$, the left-hand side telescopes to $0$, giving $p \sum_{x \in \mathcal{O}} b(\lambda(x), \lambda(\sigma^{-1}(x))) = \sum_{x \in \mathcal{O}} \widehat{\mu(x)}$, which implies both divisibility by $p$ and (12). Reducing (12) modulo $p$ and multiplying by $c_{\mathcal{O}}$ immediately yields (13). For (3), reindex $\sum_{x \in X} f(\sigma^{-1}(x)) g(x) = \sum_{y \in X} f(y) g(\sigma(y))$ via $y = \sigma^{-1}(x)$.
+
+\end{proof}
+
+We also use the standard Fredholm alternative for matrices over the finite field $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$: for finite index sets $I, J$, a matrix $A \in \mathbb{F}_p^{I \times J}$, and a vector $r \in \mathbb{F}_p^I$, there exists $s \in \mathbb{F}_p^J$ with $\sum_{j \in J} A_{i, j} s_j = r_i$ for all $i \in I$ if and only if $\sum_{i \in I} \lambda_i r_i = 0$ for every $\lambda \in \mathbb{F}_p^I$ satisfying $\sum_{i \in I} \lambda_i A_{i, j} = 0$ for all $j \in J$. (By elementary row elimination / induction on $|J|$, the column space $V \subseteq \mathbb{F}_p^I$ satisfies $r \in V$ whenever every linear functional vanishing on $V$ vanishes on $r$: projecting away one basis coordinate at a time reduces to $V = \{0\}$, where the coordinate projections separate any nonzero $r$.)
+
+\subsection{Commutator-centralizer groupoid cocycle lifting}
+
+\begin{proposition}[{Groupoid cocycle lifting with commutator-invariant orientation}]
+
+Let $p$ be a prime, let $X$ be a finite set, and let $\sigma_a, \sigma_b, \sigma_t \in \mathrm{Sym}(X)$ be permutations such that $\sigma_u = \sigma_b^{-1} \circ \sigma_a^{-1} \circ \sigma_b \circ \sigma_a$ commutes with $\sigma_t$ (following the right-action convention $(\sigma \cdot \tau)(x) = \tau(\sigma(x))$, so $\sigma_u$ represents the group commutator $[\sigma_a, \sigma_b]$). Write $\alpha(x) = \sigma_a^{-1}(\sigma_b(\sigma_a(x)))$, so $\sigma_u(x) = \sigma_b^{-1}(\alpha(x))$. Let $C_a, C_b, C_t : X \to \mathbb{Z}/p\mathbb{Z}$ be any functions such that, setting
+
+\[
+C_u(x) = C_a(x) + C_b(\sigma_a(x)) - C_a(\alpha(x)) - C_b(\sigma_u(x)),
+\]
+
+the modulo-$p$ commutator-centralizer cocycle identity
+
+\begin{equation*}
+C_u(x) + C_t(\sigma_u(x)) - C_u(\sigma_t(x)) - C_t(x) = 0 \tag{15}
+\end{equation*}
+
+holds for all $x \in X$. Then there exist functions $\beta_t, f_a, f_b, f_t : X \to \mathbb{Z}/p\mathbb{Z}$ such that $\beta_t(\sigma_u(x)) = \beta_t(x)$ for all $x \in X$ and, defining $\widetilde{C}_\bullet : X \to \mathbb{Z}/p^2\mathbb{Z}$ for $\bullet \in \{a, b, t\}$ by $\widetilde{C}_\bullet(x) = \widehat{C_\bullet(x)} + \iota_p(f_\bullet(x))$ and $\widetilde{C}_u(x) = \widetilde{C}_a(x) + \widetilde{C}_b(\sigma_a(x)) - \widetilde{C}_a(\alpha(x)) - \widetilde{C}_b(\sigma_u(x))$, one has in $\mathbb{Z}/p^2\mathbb{Z}$:
+
+\begin{equation*}
+\widetilde{C}_u(x) + \widetilde{C}_t(\sigma_u(x)) = \widetilde{C}_t(x) + \widetilde{C}_u(\sigma_t(x)) + \iota_p\bigl(\beta_t(x)\, C_u(\sigma_t(x))\bigr) \qquad (x \in X). \tag{16}
+\end{equation*}
+
+\end{proposition}
+
+\begin{proof}
+
+Define the integer functions $\widehat{U}, \widehat{R} : X \to \mathbb{Z}$ by
+
+\[
+\begin{aligned}
+\widehat{U}(x) &= \widehat{C_a(x)} + \widehat{C_b(\sigma_a(x))} - \widehat{C_a(\alpha(x))} - \widehat{C_b(\sigma_u(x))}, \\
+\widehat{R}(x) &= \widehat{U}(x) + \widehat{C_t(\sigma_u(x))} - \widehat{U}(\sigma_t(x)) - \widehat{C_t(x)}.
+\end{aligned}
+\]
+
+By (15), $\widehat{R}(x) \equiv 0 \pmod p$ for every $x \in X$, so we may define the modulo-$p$ obstruction cocycle $\rho_0 : X \to \mathbb{Z}/p\mathbb{Z}$ by $\rho_0(x) = (\widehat{R}(x) / p) \bmod p$. Under the substitution $\widetilde{C}_\bullet = \widehat{C_\bullet} + \iota_p(f_\bullet)$, the difference $(\widetilde{C}_u(x) + \widetilde{C}_t(\sigma_u(x))) - (\widetilde{C}_t(x) + \widetilde{C}_u(\sigma_t(x)))$ in $\mathbb{Z}/p^2\mathbb{Z}$ equals $\iota_p(\rho_0(x) + (\mathcal{L} f)(x))$, where $\mathcal{L} : (\mathbb{Z}/p\mathbb{Z})^{3 \times X} \to (\mathbb{Z}/p\mathbb{Z})^X$ is the $\mathbb{F}_p$-linear operator
+
+\[
+\begin{aligned}
+(\mathcal{L} f)(x) &= (\delta f)(x) - (\delta f)(\sigma_t(x)) + f_t(\sigma_u(x)) - f_t(x), \\
+(\delta f)(x) &= f_a(x) + f_b(\sigma_a(x)) - f_a(\alpha(x)) - f_b(\sigma_u(x)).
+\end{aligned}
+\]
+
+Thus (16) reduces to the modulo-$p$ linear equation $(\mathcal{L} f)(x) = \beta_t(x)\, C_u(\sigma_t(x)) - \rho_0(x)$ for all $x \in X$.
+
+\emph{Step 1: Characterization of the cokernel $\ker(\mathcal{L}^{\mathsf{T}})$.} A dual vector $\lambda : X \to \mathbb{Z}/p\mathbb{Z}$ satisfies $\sum_{x \in X} \lambda(x)(\mathcal{L} f)(x) = 0$ for all $f = (f_a, f_b, f_t)$ if and only if, setting $\mu(x) = \lambda(x) - \lambda(\sigma_t^{-1}(x))$:
+
+\begin{enumerate}
+
+\item (\emph{$f_t$-component}) $\lambda(\sigma_u^{-1}(x)) = \lambda(x)$, equivalently $\lambda(\sigma_u(x)) = \lambda(x)$, for all $x \in X$;
+
+\item (\emph{$f_a$-component}) $\mu(x) = \mu(\alpha^{-1}(x))$, equivalently $\mu(\alpha(x)) = \mu(x)$, for all $x \in X$;
+
+\item (\emph{$f_b$-component}) $\mu(\sigma_a^{-1}(x)) = \mu(\sigma_u^{-1}(x))$ for all $x \in X$.
+
+\end{enumerate}
+
+Since $\sigma_u(x) = \sigma_b^{-1}(\alpha(x))$, we have $\sigma_b(\sigma_u(x)) = \alpha(x)$, so setting $x = \sigma_u^{-1}(y)$ gives $\alpha(\sigma_u^{-1}(y)) = \sigma_b(y)$. Combining (2) and (3) therefore gives, for all $y \in X$,
+
+\[
+\mu(\sigma_b(y)) = \mu(\alpha(\sigma_u^{-1}(y))) = \mu(\sigma_u^{-1}(y)) = \mu(\sigma_a^{-1}(y)).
+\]
+
+Setting $y = \sigma_a(z)$ yields $\mu(\sigma_b(\sigma_a(z))) = \mu(z)$, while (2) gives $\mu(z) = \mu(\sigma_a^{-1}(\sigma_b(\sigma_a(z))))$; hence $\mu(\sigma_a^{-1}(w)) = \mu(w)$ for every $w = \sigma_b(\sigma_a(z))$ and thus for all $w \in X$. Substituting back into $\mu(\sigma_b(y)) = \mu(\sigma_a^{-1}(y))$ yields $\mu(\sigma_b(y)) = \mu(y)$ as well. In summary, for every $\lambda \in \ker(\mathcal{L}^{\mathsf{T}})$, $\lambda$ is $\sigma_u$-invariant and its $\sigma_t$-difference $\mu(x) = \lambda(x) - \lambda(\sigma_t^{-1}(x))$ is simultaneously $\sigma_a$-invariant and $\sigma_b$-invariant (and hence also $\alpha$- and $\sigma_u$-invariant).
+
+\emph{Step 2: Exact evaluation of the obstruction pairing $\sum_{x \in X} \lambda(x)\rho_0(x)$.} Fix any $\lambda \in \ker(\mathcal{L}^{\mathsf{T}})$ and compute the integer sum $S(\lambda) = \sum_{x \in X} \widehat{\lambda(x)} \widehat{R}(x)$. Applying summation by parts (14) to $\widehat{U}(x) - \widehat{U}(\sigma_t(x))$ and $\widehat{C_t(\sigma_u(x))} - \widehat{C_t(x)}$ gives
+
+\[
+S(\lambda) = \sum_{x \in X} \bigl(\widehat{\lambda(x)} - \widehat{\lambda(\sigma_t^{-1}(x))}\bigr) \widehat{U}(x) + \sum_{x \in X} \bigl(\widehat{\lambda(\sigma_u^{-1}(x))} - \widehat{\lambda(x)}\bigr) \widehat{C_t(x)}.
+\]
+
+The second sum is identically $0$ because $\lambda(\sigma_u^{-1}(x)) = \lambda(x)$. In the first sum, substitute the exact borrow identity (11), $\widehat{\lambda(x)} - \widehat{\lambda(\sigma_t^{-1}(x))} = \widehat{\mu(x)} - p\,b(\lambda(x), \lambda(\sigma_t^{-1}(x)))$:
+
+\[
+S(\lambda) = \sum_{x \in X} \widehat{\mu(x)} \widehat{U}(x) - p \sum_{x \in X} b(\lambda(x), \lambda(\sigma_t^{-1}(x))) \widehat{U}(x).
+\]
+
+Now expand $\sum_{x \in X} \widehat{\mu(x)} \widehat{U}(x)$ into its four terms:
+
+\[
+\begin{aligned}
+&\sum_{x \in X} \widehat{\mu(x)} \widehat{C_a(x)} - \sum_{x \in X} \widehat{\mu(x)} \widehat{C_a(\alpha(x))} \\
+&\qquad + \sum_{x \in X} \widehat{\mu(x)} \widehat{C_b(\sigma_a(x))} - \sum_{x \in X} \widehat{\mu(x)} \widehat{C_b(\sigma_u(x))}.
+\end{aligned}
+\]
+
+Because $\mu$ is both $\sigma_a$-invariant and $\sigma_b$-invariant (hence $\alpha$- and $\sigma_u$-invariant), reindexing the second term by $y = \alpha(x)$ cancels the first term identically in $\mathbb{Z}$, and reindexing the third and fourth terms by $y = \sigma_a(x)$ and $y = \sigma_u(x)$ cancels them identically in $\mathbb{Z}$. Dividing by $p$ and reducing modulo $p$ (noting $\widehat{R}(x) = p \cdot (\widehat{R}(x)/p)$ and $\widehat{U}(x) \bmod p = C_u(x)$), we obtain in $\mathbb{Z}/p\mathbb{Z}$:
+
+\[
+\sum_{x \in X} \lambda(x)\rho_0(x) = -\sum_{x \in X} \overline{b(\lambda(x), \lambda(\sigma_t^{-1}(x)))}\, C_u(x).
+\]
+
+\emph{Step 3: Orbit quotient and $\mathbb{F}_p$-linearity of the carry functional.} Let $\Omega = X / \langle \sigma_u \rangle$ be the set of $\sigma_u$-orbits on $X$ with projection $q_u : X \to \Omega$, and let $\Pi = X / \langle \sigma_a, \sigma_b \rangle$ be the set of $\langle \sigma_a, \sigma_b \rangle$-orbits on $X$ with projection $q_{ab} : X \to \Pi$. Since $\sigma_u \in \langle \sigma_a, \sigma_b \rangle$, $q_{ab}$ factors as $\bar{q} \circ q_u$ for a canonical surjection $\bar{q} : \Omega \to \Pi$. Moreover, since $\sigma_t$ commutes with $\sigma_u$, $\sigma_t$ descends to a permutation $\bar{\sigma}_t \in \mathrm{Sym}(\Omega)$ satisfying $\bar{\sigma}_t(q_u(x)) = q_u(\sigma_t(x))$. Define the $\sigma_u$-orbit sum $\overline{C} : \Omega \to \mathbb{Z}/p\mathbb{Z}$ by $\overline{C}(\omega) = \sum_{x \in q_u^{-1}(\omega)} C_u(x)$. This function enjoys two complementary conservation laws:
+
+\begin{itemize}
+
+\item Summing (15) over $x \in q_u^{-1}(\omega)$ cancels $\sum_{x} C_t(\sigma_u(x)) - \sum_{x} C_t(x) = 0$ and yields $\overline{C}(\bar{\sigma}_t(\omega)) = \overline{C}(\omega)$ for every $\omega \in \Omega$; hence $\overline{C}$ is constant on each $\bar{\sigma}_t$-orbit $\Theta \subseteq \Omega$, with common value $C_{\Theta} \in \mathbb{Z}/p\mathbb{Z}$.
+
+\item For every $\pi \in \Pi$, summing $C_u(x) = C_a(x) - C_a(\alpha(x)) + C_b(\sigma_a(x)) - C_b(\sigma_u(x))$ over the $\langle \sigma_a, \sigma_b \rangle$-orbit $q_{ab}^{-1}(\pi)$ gives $0$ because $\alpha, \sigma_a, \sigma_u$ all permute $q_{ab}^{-1}(\pi)$; hence $\sum_{\omega \in \bar{q}^{-1}(\pi)} \overline{C}(\omega) = 0$ for every $\pi \in \Pi$.
+
+\end{itemize}
+
+For each $\bar{\sigma}_t$-orbit $\Theta \subseteq \Omega$ and each $\pi \in \Pi$, put $n_{\Theta, \pi} = |\Theta \cap \bar{q}^{-1}(\pi)| \in \mathbb{Z}_{\ge 0}$, and consider the $\mathbb{F}_p$-linear subspace
+
+\[
+V_0 = \Bigl\{m \in (\mathbb{Z}/p\mathbb{Z})^{\Pi} : \sum_{\pi \in \Pi} \overline{n_{\Theta, \pi}}\, m(\pi) = 0 \text{ for all } \bar{\sigma}_t\text{-orbits } \Theta \subseteq \Omega\Bigr\}.
+\]
+
+For every $m \in V_0$ and every $\bar{\sigma}_t$-orbit $\Theta$, the integer $\sum_{\pi \in \Pi} n_{\Theta, \pi} \widehat{m(\pi)}$ is divisible by $p$, so we obtain a well-defined map $\Phi : V_0 \to \mathbb{Z}/p\mathbb{Z}$ by setting
+
+\[
+\Phi(m) = -\sum_{\Theta} C_{\Theta} \cdot \overline{\left(\frac{1}{p}\sum_{\pi \in \Pi} n_{\Theta, \pi} \widehat{m(\pi)}\right)}.
+\]
+
+We claim that $\Phi$ is $\mathbb{F}_p$-linear. Plainly $\Phi(0) = 0$. Given $m_1, m_2 \in V_0$, for each $\pi \in \Pi$ we have $\widehat{m_1(\pi)} + \widehat{m_2(\pi)} = \widehat{(m_1 + m_2)(\pi)} + p\,\kappa(\pi)$, where $\kappa(\pi) \in \{0, 1\}$ is the addition carry. Multiplying by $n_{\Theta, \pi}$, summing over $\pi$, dividing by $p$, reducing modulo $p$, multiplying by $-C_{\Theta}$, and summing over all $\bar{\sigma}_t$-orbits $\Theta$ yields
+
+\[
+\begin{aligned}
+\Phi(m_1) + \Phi(m_2) - \Phi(m_1 + m_2)
+&= -\sum_{\Theta} C_{\Theta} \sum_{\pi \in \Pi} \overline{n_{\Theta, \pi}}\,\kappa(\pi) \\
+&= -\sum_{\pi \in \Pi} \kappa(\pi) \sum_{\Theta} \sum_{\omega \in \Theta \cap \bar{q}^{-1}(\pi)} \overline{C}(\omega)
+= -\sum_{\pi \in \Pi} \kappa(\pi) \sum_{\omega \in \bar{q}^{-1}(\pi)} \overline{C}(\omega) = 0
+\end{aligned}
+\]
+
+by the second conservation law. Because the base field is the prime field $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$, additivity immediately implies $\mathbb{F}_p$-linearity.
+
+Moreover, for every $\lambda \in \ker(\mathcal{L}^{\mathsf{T}})$, $\lambda$ descends to $\bar{\lambda} : \Omega \to \mathbb{Z}/p\mathbb{Z}$ and the $\langle \sigma_a, \sigma_b \rangle$-invariant function $\mu(x) = \lambda(x) - \lambda(\sigma_t^{-1}(x))$ descends to $m : \Pi \to \mathbb{Z}/p\mathbb{Z}$ with $\bar{\mu}(\omega) = \bar{\lambda}(\omega) - \bar{\lambda}(\bar{\sigma}_t^{-1}(\omega)) = m(\bar{q}(\omega))$. On each $\bar{\sigma}_t$-orbit $\Theta$, $\sum_{\pi \in \Pi} \overline{n_{\Theta, \pi}}\, m(\pi) = \sum_{\omega \in \Theta} \bar{\mu}(\omega) = 0$ by telescoping, so $m \in V_0$; grouping Step 2 over $q_u$-fibers and applying Lemma~3.1(1)--(2) on each $\bar{\sigma}_t$-orbit $\Theta$ gives
+
+\[
+\begin{aligned}
+\sum_{x \in X} \lambda(x)\rho_0(x)
+&= -\sum_{\Theta} \sum_{\omega \in \Theta} \overline{b(\bar{\lambda}(\omega), \bar{\lambda}(\bar{\sigma}_t^{-1}(\omega)))}\,\overline{C}(\omega) \\
+&= -\sum_{\Theta} C_{\Theta} \cdot \overline{\left(\frac{1}{p}\sum_{\omega \in \Theta} \widehat{m(\bar{q}(\omega))}\right)} = \Phi(m).
+\end{aligned}
+\]
+
+\emph{Step 4: Construction of the commutator-invariant coboundary orientation $\beta_t$.} Define the $\mathbb{F}_p$-linear map $M : V_0 \to (\mathbb{Z}/p\mathbb{Z})^{\Omega}$ by $(M m)(\omega) = m(\bar{q}(\omega))\,\overline{C}(\omega)$. We check that $\Phi$ vanishes on $\ker(M)$. Let $m \in \ker(M)$, so $m(\bar{q}(\omega))\,\overline{C}(\omega) = 0$ for all $\omega \in \Omega$. Consider any $\bar{\sigma}_t$-orbit $\Theta$ with $C_{\Theta} \ne 0$: for any $\pi \in \Pi$ with $n_{\Theta, \pi} > 0$, choosing $\omega_0 \in \Theta \cap \bar{q}^{-1}(\pi)$ gives $\overline{C}(\omega_0) = C_{\Theta} \ne 0$, whence $m(\pi) = m(\bar{q}(\omega_0)) = 0$ and $\widehat{m(\pi)} = 0$. Therefore $\sum_{\pi \in \Pi} n_{\Theta, \pi} \widehat{m(\pi)} = 0$ for every $\Theta$ with $C_{\Theta} \ne 0$, giving $\Phi(m) = 0$. By linear duality over $\mathbb{F}_p$, there exists a function $r : \Omega \to \mathbb{Z}/p\mathbb{Z}$ such that
+
+\[
+\sum_{\omega \in \Omega} m(\bar{q}(\omega))\,\overline{C}(\omega)\, r(\omega) = \Phi(m) \qquad (m \in V_0).
+\]
+
+Now define $\beta_t : X \to \mathbb{Z}/p\mathbb{Z}$ as the $\sigma_t$-coboundary $\beta_t(x) = r(q_u(x)) - r(q_u(\sigma_t(x)))$. First, since $q_u \circ \sigma_u = q_u$ and $\sigma_t \circ \sigma_u = \sigma_u \circ \sigma_t$, we have
+
+\[
+\beta_t(\sigma_u(x)) = r(q_u(\sigma_u(x))) - r(q_u(\sigma_u(\sigma_t(x)))) = r(q_u(x)) - r(q_u(\sigma_t(x))) = \beta_t(x)
+\]
+
+for every $x \in X$. Second, for every $\lambda \in \ker(\mathcal{L}^{\mathsf{T}})$ with associated descents $\bar{\lambda} : \Omega \to \mathbb{Z}/p\mathbb{Z}$ and $m \in V_0$, grouping over $q_u$-fibers, using $\overline{C}(\bar{\sigma}_t(\omega)) = \overline{C}(\omega)$, and reindexing $\omega' = \bar{\sigma}_t(\omega)$ yields
+
+\[
+\begin{aligned}
+\sum_{x \in X} \lambda(x)\beta_t(x) C_u(\sigma_t(x)) &= \sum_{\omega \in \Omega} \bar{\lambda}(\omega)\bigl(r(\omega) - r(\bar{\sigma}_t(\omega))\bigr)\overline{C}(\bar{\sigma}_t(\omega)) \\
+&= \sum_{\omega \in \Omega} \bigl(\bar{\lambda}(\omega) - \bar{\lambda}(\bar{\sigma}_t^{-1}(\omega))\bigr)\,\overline{C}(\omega)\, r(\omega) = \sum_{\omega \in \Omega} m(\bar{q}(\omega))\,\overline{C}(\omega)\, r(\omega) = \Phi(m).
+\end{aligned}
+\]
+
+Combining this with Step 3 gives $\sum_{x \in X} \lambda(x)\bigl(\beta_t(x) C_u(\sigma_t(x)) - \rho_0(x)\bigr) = \Phi(m) - \Phi(m) = 0$ for every $\lambda \in \ker(\mathcal{L}^{\mathsf{T}})$. By the Fredholm alternative over $\mathbb{F}_p$, there exists $f = (f_a, f_b, f_t) \in (\mathbb{Z}/p\mathbb{Z})^{3 \times X}$ with $(\mathcal{L} f)(x) = \beta_t(x) C_u(\sigma_t(x)) - \rho_0(x)$ for all $x \in X$. Lifting via $\iota_p$ yields (16) for all $x \in X$.
+
+\end{proof}
+
+\subsection{The twisted wreath product and proof of Theorem 1.3}
+
+Define the \emph{twisted fiber group} $E_p = \mathbb{Z}/p\mathbb{Z} \times \mathbb{Z}/p\mathbb{Z} \times \mathbb{Z}/p^2\mathbb{Z}$ of order $p^4$ with group law
+
+\begin{equation*}
+(b_1, c_1, z_1) \cdot (b_2, c_2, z_2) = \bigl(b_1 + b_2,\; c_1 + c_2,\; z_1 + z_2 + \iota_p(b_1 c_2)\bigr), \tag{17}
+\end{equation*}
+
+identity $(0, 0, 0)$, and inverse $(b, c, z)^{-1} = (-b, -c, -z + \iota_p(b c))$. Associativity follows immediately from bilinearity of $(b, c) \mapsto \iota_p(b c)$:
+
+\[
+\bigl(z_1 + z_2 + \iota_p(b_1 c_2)\bigr) + z_3 + \iota_p((b_1 + b_2)c_3) = z_1 + \bigl(z_2 + z_3 + \iota_p(b_2 c_3)\bigr) + \iota_p(b_1(c_2 + c_3)).
+\]
+
+Clearly $|E_p| = p \cdot p \cdot p^2 = p^4$.
+
+\begin{proof}[Proof of Theorem~1.3]
+
+Let $X = K \backslash Q$ be the finite set of right cosets $K g$ ($g \in Q$), with basepoint $x_0 = K \cdot 1$ and right-translation permutations $\sigma_q \in \mathrm{Sym}(X)$ defined by $\sigma_q(K g) = K g q$, so that $\sigma_{q_1 q_2}(x) = \sigma_{q_2}(\sigma_{q_1}(x))$. Form the semidirect (wreath) product $\widetilde{W} = Q \ltimes E_p^X$ with multiplication
+
+\[
+(q_1, F_1) \cdot (q_2, F_2) = \bigl(q_1 q_2,\; x \mapsto F_1(x) \cdot F_2(\sigma_{q_1}(x))\bigr).
+\]
+
+Since $Q$ is a finite $p$-group of order $p^m$ and $|E_p| = p^4$, $\widetilde{W}$ is a finite $p$-group of order $p^{m + 4|X|}$.
+
+Choose coset representatives $\mathrm{rep} : X \to Q$ with $\mathrm{rep}(x_0) = 1$ and $K\,\mathrm{rep}(x) = x$ for all $x \in X$. For every $x \in X$ and $q \in Q$, we have $\mathrm{rep}(x)\,q\,\mathrm{rep}(\sigma_q(x))^{-1} \in K$, so we may define the Schreier--Shapiro $1$-cocycle $C : X \times Q \to \mathbb{Z}/p\mathbb{Z}$ by
+
+\[
+C(x, q) = \chi\bigl(\mathrm{rep}(x)\,q\,\mathrm{rep}(\sigma_q(x))^{-1}\bigr).
+\]
+
+Homomorphicity of $\chi$ gives the cocycle law $C(x, q_1 q_2) = C(x, q_1) + C(\sigma_{q_1}(x), q_2)$, whence $C(x, 1) = 0$, $C(x, q^{-1}) = -C(\sigma_{q^{-1}}(x), q)$, and for every $q \in K$ (which fixes $x_0 = K$), $C(x_0, q) = \chi(1 \cdot q \cdot 1^{-1}) = \chi(q)$.
+
+Put $q_a = \varphi(i_0)$, $q_b = \varphi(i_1)$, $q_t = \varphi(i_2)$, and $q_u = [q_a, q_b]$. By hypothesis $[q_u, q_t] = 1$, so $q_u q_t = q_t q_u$ and $\sigma_{q_u} = \sigma_{q_b}^{-1} \circ \sigma_{q_a}^{-1} \circ \sigma_{q_b} \circ \sigma_{q_a}$ commutes with $\sigma_{q_t}$. Applying the cocycle law to $q_u = q_a q_b q_a^{-1} q_b^{-1}$ shows that $C(x, q_u)$ equals $C_u(x)$ for $(C_a, C_b, C_t) = (C(\cdot, q_a), C(\cdot, q_b), C(\cdot, q_t))$, and applying the cocycle law to $q_u q_t = q_t q_u$ yields $C_u(x) + C_t(\sigma_{q_u}(x)) = C_t(x) + C_u(\sigma_{q_t}(x))$ for all $x \in X$, which is (15).
+
+Invoke Proposition~3.2 to obtain $\beta_t, f_a, f_b, f_t : X \to \mathbb{Z}/p\mathbb{Z}$ with $\beta_t \circ \sigma_{q_u} = \beta_t$ satisfying (16). Set $\widetilde{C}_\bullet(x) = \widehat{C_\bullet(x)} + \iota_p(f_\bullet(x))$ for $\bullet \in \{a, b, t\}$, and define $\psi : I \to \widetilde{W}$ by
+
+\[
+\psi(i) = \begin{cases}
+\bigl(q_a,\; x \mapsto (0, C_a(x), \widetilde{C}_a(x))\bigr) & \text{if } i = i_0, \\
+\bigl(q_b,\; x \mapsto (0, C_b(x), \widetilde{C}_b(x))\bigr) & \text{if } i = i_1, \\
+\bigl(q_t,\; x \mapsto (\beta_t(x), C_t(x), \widetilde{C}_t(x))\bigr) & \text{if } i = i_2, \\
+\bigl(\varphi(i),\; x \mapsto (0, C(x, \varphi(i)), \widehat{C(x, \varphi(i))})\bigr) & \text{if } i \notin \{i_0, i_1, i_2\}.
+\end{cases}
+\]
+
+Notice that elements with vanishing first fiber coordinate compose purely additively in the second and third fiber coordinates because $\iota_p(0 \cdot c) = 0$. Therefore
+
+\[
+[\psi(i_0), \psi(i_1)] = \bigl(q_u,\; x \mapsto (0, C_u(x), \widetilde{C}_u(x))\bigr),
+\]
+
+where $\widetilde{C}_u(x) = \widetilde{C}_a(x) + \widetilde{C}_b(\sigma_{q_a}(x)) - \widetilde{C}_a(\alpha(x)) - \widetilde{C}_b(\sigma_{q_u}(x))$. Now compare the two products $[\psi(i_0), \psi(i_1)] \cdot \psi(i_2)$ and $\psi(i_2) \cdot [\psi(i_0), \psi(i_1)]$ in $\widetilde{W}$:
+
+\begin{itemize}
+
+\item in $Q$, $q_u q_t = q_t q_u$;
+
+\item in the first fiber coordinate at $x$, $0 + \beta_t(\sigma_{q_u}(x)) = \beta_t(x) + 0$ because $\beta_t(\sigma_{q_u}(x)) = \beta_t(x)$;
+
+\item in the second fiber coordinate at $x$, $C_u(x) + C_t(\sigma_{q_u}(x)) = C_t(x) + C_u(\sigma_{q_t}(x))$ by (15);
+
+\item in the third fiber coordinate at $x$, $\widetilde{C}_u(x) + \widetilde{C}_t(\sigma_{q_u}(x)) + \iota_p(0) = \widetilde{C}_t(x) + \widetilde{C}_u(\sigma_{q_t}(x)) + \iota_p(\beta_t(x) C_u(\sigma_{q_t}(x)))$ by (16).
+
+\end{itemize}
+
+Hence $[\psi(i_0), \psi(i_1)]$ and $\psi(i_2)$ commute in $\widetilde{W}$, so $[[\psi(i_0), \psi(i_1)], \psi(i_2)] = 1$.
+
+Finally, pass to the coherent subgroup $W \le \widetilde{W}$ defined by
+
+\[
+W = \bigl\{(q, F) \in \widetilde{W} : F_2(x) = C(x, q) \text{ and } \pi_p(F_3(x)) = F_2(x) \text{ for all } x \in X\bigr\},
+\]
+
+where $F(x) = (F_1(x), F_2(x), F_3(x))$. Using the cocycle law for $C$ and $\pi_p \circ \iota_p = 0$, $W$ is a subgroup of the finite $p$-group $\widetilde{W}$ (hence itself a finite $p$-group of order $p^{m + 2|X|}$), contains $\psi(i)$ for every $i \in I$ (since $\pi_p(\widehat{z}) = z$ and $\pi_p(\iota_p(f_\bullet(x))) = 0$), and admits the projection homomorphism $\pi_W : W \to Q$, $(q, F) \mapsto q$, satisfying $\pi_W(\psi(i)) = \varphi(i)$. On $W' = \pi_W^{-1}(K)$, every $w = (q, F) \in W'$ has $q \in K$, hence $\sigma_q(x_0) = x_0$ and $F_2(x_0) = C(x_0, q) = \chi(q)$. Defining $\beta(q, F) = F_1(x_0)$ and $\xi(q, F) = F_3(x_0)$ on $W'$, evaluation of the wreath multiplication at the fixed point $x_0$ gives, for all $w_1 = (q_1, F_1)$ and $w_2 = (q_2, F_2)$ in $W'$,
+
+\[
+\begin{aligned}
+\beta(w_1 w_2) &= F_{1, 1}(x_0) + F_{2, 1}(\sigma_{q_1}(x_0)) = \beta(w_1) + \beta(w_2), \\
+\pi_p(\xi(w_1)) &= F_{1, 2}(x_0) = \chi(\pi_W(w_1)), \\
+\xi(w_1 w_2) &= F_{1, 3}(x_0) + F_{2, 3}(\sigma_{q_1}(x_0)) + \iota_p\bigl(F_{1, 1}(x_0) F_{2, 2}(\sigma_{q_1}(x_0))\bigr) \\
+&= \xi(w_1) + \xi(w_2) + \iota_p\bigl(\beta(w_1)\chi(\pi_W(w_2))\bigr).
+\end{aligned}
+\]
+
+This completes the proof of Theorem~1.3.
+
+\end{proof}
+
+\section{Pro-\texorpdfstring{$p$}{p} Presentations and the Sharp Prime-Parity Dichotomy}
+
+\subsection{Projective-limit pro-\texorpdfstring{$p$}{p} presentations}
+
+Given a prime $p$, a generator set $I$, and a set $R \subseteq F(I)$ of relators in the discrete free group $F(I)$ on $I$, let $\mathcal{N}_p(I, R)$ be the set of all normal subgroups $N \trianglelefteq F(I)$ such that $R \subseteq N$ and $F(I) / N$ is a finite $p$-group (ordered by reverse inclusion: if $N_1, N_2 \in \mathcal{N}_p(I, R)$, then $N_1 \cap N_2 \in \mathcal{N}_p(I, R)$ because $F(I) / (N_1 \cap N_2)$ embeds into the finite $p$-group $(F(I)/N_1) \times (F(I)/N_2)$). Equip each finite quotient $F(I) / N$ with the discrete topology and define
+
+\[
+\mathcal{G}_p\langle I \mid R \rangle = \left\{(g_N)_{N} \in \prod_{N \in \mathcal{N}_p(I, R)} (F(I) / N) : \pi_{N_1, N_2}(g_{N_1}) = g_{N_2} \text{ whenever } N_1 \le N_2\right\},
+\]
+
+where $\pi_{N_1, N_2} : F(I)/N_1 \to F(I)/N_2$ is the canonical quotient map. Each coherence constraint is closed in the product topology (since the fibers are discrete Hausdorff), so $\mathcal{G}_p\langle I \mid R \rangle$ is a closed subgroup of a product of finite discrete groups; by Tychonoff's theorem it is a compact, Hausdorff, totally disconnected topological group, equipped with continuous evaluation homomorphisms $\mathrm{ev}_N : \mathcal{G}_p\langle I \mid R \rangle \to F(I)/N$ and the canonical homomorphism $\iota : F(I) \to \mathcal{G}_p\langle I \mid R \rangle$, $\iota(w) = (w N)_N$, which kills every $r \in R$.
+
+We record three elementary properties:
+
+\begin{enumerate}
+
+\item (\emph{Basis and density}) If $U \subseteq \mathcal{G}_p\langle I \mid R \rangle$ is open and contains $g$, the definition of the product topology gives finitely many $N_1, \dots, N_m \in \mathcal{N}_p(I, R)$ such that $\{h : \mathrm{ev}_{N_j}(h) = \mathrm{ev}_{N_j}(g) \text{ for all } j\} \subseteq U$; setting $N = F(I)$ when $m = 0$ and $N = \bigcap_{j=1}^m N_j \in \mathcal{N}_p(I, R)$ when $m \ge 1$, coherence implies $\{h : \mathrm{ev}_N(h) = \mathrm{ev}_N(g)\} \subseteq U$. Choosing $w \in F(I)$ with $w N = \mathrm{ev}_N(g)$ shows $\iota(w) \in U$, so $\iota(F(I))$ is dense in $\mathcal{G}_p\langle I \mid R \rangle$.
+
+\item (\emph{Pro-$p$ property}) If $U \trianglelefteq \mathcal{G}_p\langle I \mid R \rangle$ is open and normal, (1) yields $N \in \mathcal{N}_p(I, R)$ with $\ker(\mathrm{ev}_N) \le U$. Since $F(I)/N$ is a $p$-group, for every $g$ there exists $m \ge 0$ with $\mathrm{ev}_N(g^{p^m}) = \mathrm{ev}_N(g)^{p^m} = 1$, hence $g^{p^m} \in U$, so $\mathcal{G}_p\langle I \mid R \rangle / U$ is a finite $p$-group.
+
+\item (\emph{Universal property}) For any finite (discrete) $p$-group $Q$ and any homomorphism $\Phi : F(I) \to Q$ killing $R$, we have $N_\Phi = \ker(\Phi) \in \mathcal{N}_p(I, R)$ (since $F(I)/N_\Phi$ injects into $Q$), and the composite $\widehat{\Phi} : \mathcal{G}_p\langle I \mid R \rangle \xrightarrow{\mathrm{ev}_{N_\Phi}} F(I)/N_\Phi \hookrightarrow Q$ is the unique continuous homomorphism satisfying $\widehat{\Phi}(\iota(e_i)) = \Phi(e_i)$ for all $i \in I$ (uniqueness follows from density of $\iota(F(I))$ in any Hausdorff target).
+
+\end{enumerate}
+
+In particular, for every integer $k \ge 0$, setting $I = \{0, 1, \dots, k + 2\}$ and $R = \{[[e_0, e_1], e_2]\}$ yields the pro-$p$ group $G_{p, k} = \mathcal{G}_p\langle e_0, \dots, e_{k+2} \mid [[e_0, e_1], e_2] = 1 \rangle$, with $G_p = G_{p, 0}$ and generators $a = \iota(e_0)$, $b = \iota(e_1)$, $t = \iota(e_2)$ satisfying $[[a, b], t] = 1$. Likewise $B_p = \mathcal{G}_p\langle e_0, e_1 \mid [[e_0, e_1], e_1] = 1 \rangle$ and $\mathbb{Z}_p = \mathcal{G}_p\langle e_0 \mid \emptyset \rangle$.
+
+\subsection{Frattini-resistance for odd primes and failure for \texorpdfstring{$p = 2$}{p = 2}}
+
+\begin{proposition}[{Local twisted lifting on $G_{p, k}$ for all primes $p$ and Frattini-resistance for $p \ne 2$}]
+
+For every prime $p$, every integer $k \ge 0$, every open subgroup $K \le G_{p, k}$, and every continuous homomorphism $\chi : K \to \mathbb{Z}/p\mathbb{Z}$, there exists a continuous twisted modulo-$p^2$ lift $(\beta, \xi)$ of $\chi$ on $K$. Consequently, for every odd prime $p$ and every $k \ge 0$, both $G_{p, k}$ and $G_p = G_{p, 0}$ are Frattini-resistant.
+
+\end{proposition}
+
+\begin{proof}
+
+Since $K$ is open in $G_{p, k}$ and $\chi$ is continuous into the discrete group $\mathbb{Z}/p\mathbb{Z}$, $\ker(\chi)$ is an open subgroup of $G_{p, k}$ containing $1$. By property (1) of Section~4.1, there exists $N \in \mathcal{N}_p(\{0, \dots, k + 2\}, \{[[e_0, e_1], e_2]\})$ such that $\ker(\mathrm{ev}_N) \subseteq \ker(\chi) \subseteq K$. Let $Q = F_{k+3} / N$ (a finite $p$-group) and $\overline{K} = \mathrm{ev}_N(K) \le Q$. Because $\ker(\mathrm{ev}_N) \subseteq \ker(\chi)$, we have $g \in K \iff \mathrm{ev}_N(g) \in \overline{K}$, and $\chi$ factors uniquely as $\chi(g) = \bar{\chi}(\mathrm{ev}_N(g))$ for a homomorphism $\bar{\chi} : \overline{K} \to \mathbb{Z}/p\mathbb{Z}$. Moreover, the elements $\varphi(i) = \mathrm{ev}_N(\iota(e_i)) \in Q$ ($0 \le i \le k + 2$) satisfy $[[\varphi(0), \varphi(1)], \varphi(2)] = 1$.
+
+Apply Theorem~1.3 to $(Q, \overline{K}, \bar{\chi}, \varphi, 0, 1, 2)$ to obtain a finite $p$-group $W$, a homomorphism $\pi_W : W \to Q$, a map $\psi : \{0, \dots, k + 2\} \to W$ with $\pi_W(\psi(i)) = \varphi(i)$ and $[[\psi(0), \psi(1)], \psi(2)] = 1$, and a twisted modulo-$p^2$ lift $(\beta_W, \xi_W)$ of $\bar{\chi} \circ \pi_W$ on $\pi_W^{-1}(\overline{K})$. By the universal property (3), $\psi$ induces a continuous homomorphism $\widetilde{\psi} : G_{p, k} \to W$ (with discrete $W$) sending $\iota(e_i) \mapsto \psi(i)$. The two continuous homomorphisms $\pi_W \circ \widetilde{\psi}$ and $\mathrm{ev}_N$ agree on every generator $\iota(e_i)$, hence coincide on all of $G_{p, k}$ by density. Therefore $\widetilde{\psi}(K) \subseteq \pi_W^{-1}(\overline{K})$, and for every $g \in K$ we have $\bar{\chi}(\pi_W(\widetilde{\psi}(g))) = \bar{\chi}(\mathrm{ev}_N(g)) = \chi(g)$. Defining $\beta(g) = \beta_W(\widetilde{\psi}(g))$ and $\xi(g) = \xi_W(\widetilde{\psi}(g))$ for $g \in K$ yields continuous maps (since $\widetilde{\psi}$ is locally constant) satisfying $\beta(x y) = \beta(x) + \beta(y)$, $\pi_p(\xi(x)) = \chi(x)$, and $\xi(x y) = \xi(x) + \xi(y) + \iota_p(\beta(x)\chi(y))$ for all $x, y \in K$. When $p \ne 2$, Theorem~1.2 immediately gives Frattini-resistance of $G_{p, k}$ (and of $G_p = G_{p, 0}$).
+
+\end{proof}
+
+\begin{proposition}[{Failure of Frattini-resistance at $p = 2$}]
+
+For every integer $k \ge 0$, the pro-$2$ group $G_{2, k}$ (and in particular $G_2 = G_{2, 0}$) is not Frattini-resistant.
+
+\end{proposition}
+
+\begin{proof}
+
+Write $a = \iota(e_0)$, $b = \iota(e_1)$, $t = \iota(e_2)$, $u = [a, b] = a b a^{-1} b^{-1}$, and $s = b t^{-1}$ in $G_{2, k}$, and let $H = \overline{\langle a, b^2, s \rangle}$ and $x = u s$. Using the defining relation $u t = t u$ (equivalently $t^{-1} u t = u$), we compute $x^2$ directly:
+
+\[
+\begin{aligned}
+x^2 = u s u s &= u b (t^{-1} u t) t^{-1} b t^{-1} = (a b a^{-1} b^{-1}) b (a b a^{-1} b^{-1}) t^{-1} b t^{-1} \\
+&= a b^2 a^{-1} b^{-1} t^{-1} b t^{-1} = \bigl(a b^2 a^{-1} b^{-2}\bigr)\bigl(b t^{-1} b t^{-1}\bigr) = [a, b^2]\, s^2.
+\end{aligned}
+\]
+
+Since $a, b^2, s \in H$, both $[a, b^2]$ and $s^2$ belong to $\Phi(H)$, so $x^2 \in \Phi(H)$.
+
+To see that $x \notin H$, consider the Heisenberg group $\mathbb{U}_3(\mathbb{Z}/2\mathbb{Z})$ of order $8$, identified with $(\mathbb{Z}/2\mathbb{Z})^3$ under $(x_1, y_1, z_1)(x_2, y_2, z_2) = (x_1 + x_2, y_1 + y_2, z_1 + z_2 + x_1 y_2)$, which is nilpotent of class $2$ (every commutator $[(x_1, y_1, z_1), (x_2, y_2, z_2)] = (0, 0, x_1 y_2 - x_2 y_1)$ is central, so all double commutators vanish). By the universal property, there is a continuous homomorphism $\rho : G_{2, k} \to \mathbb{U}_3(\mathbb{Z}/2\mathbb{Z})$ with $\rho(a) = (1, 0, 0)$, $\rho(b) = \rho(t) = (0, 1, 0)$, and $\rho(\iota(e_j)) = (0, 0, 0)$ for $j \ge 3$. Then $\rho(a) = (1, 0, 0)$, $\rho(b^2) = (0, 0, 0)$, and $\rho(s) = \rho(b)\rho(t)^{-1} = (0, 0, 0)$ all lie in the subgroup $A = \{(r, 0, 0) : r \in \mathbb{Z}/2\mathbb{Z}\} \le \mathbb{U}_3(\mathbb{Z}/2\mathbb{Z})$. Because $\rho^{-1}(A)$ is a closed subgroup of $G_{2, k}$ containing $\{a, b^2, s\}$, we have $H \subseteq \rho^{-1}(A)$. However, $\rho(x) = \rho(u)\rho(s) = [(1, 0, 0), (0, 1, 0)] = (0, 0, 1) \notin A$, so $x \notin H$. Thus $G_{2, k}$ is not Frattini-resistant.
+
+\end{proof}
+
+Combining Propositions 4.1 and 4.2 proves Theorem~1.1(1): for every prime $p$, $G_p$ is Frattini-resistant if and only if $p \ne 2$.
+
+\section{Triple Massey Products, Exact Counting, and Refutation of Conjectures 1.4 and 7.3}
+
+\subsection{Unitriangular coordinates and determinantal classification}
+
+For any prime $p$, identify $\mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$ with $(\mathbb{Z}/p\mathbb{Z})^3$ under $(x_1, y_1, z_1)(x_2, y_2, z_2) = (x_1 + x_2, y_1 + y_2, z_1 + z_2 + x_1 y_2)$ (of order $p^3$), and identify $\mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ with $(\mathbb{Z}/p\mathbb{Z})^6$ under
+
+\[
+\begin{aligned}
+&(a_1, b_1, c_1, f_1, g_1, h_1)(a_2, b_2, c_2, f_2, g_2, h_2) \\
+&\;= (a_1 + a_2, b_1 + b_2, c_1 + c_2, f_1 + f_2 + a_1 b_2, g_1 + g_2 + b_1 c_2, h_1 + h_2 + a_1 g_2 + f_1 c_2),
+\end{aligned}
+\]
+
+which is a finite $p$-group of order $p^6$ with identity $(0, 0, 0, 0, 0, 0)$ and inverse $(-a, -b, -c, -f + a b, -g + b c, -h + a g + f c - a b c)$. A direct calculation shows that for $m_i = (a_i, b_i, c_i, f_i, g_i, h_i) \in \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ ($i = 1, 2, 3$), the commutator $[m_1, m_2]$ has the form $(0, 0, 0, a_1 b_2 - a_2 b_1, b_1 c_2 - b_2 c_1, *)$, and the double commutator $[[m_1, m_2], m_3]$ is purely central, equal to
+
+\begin{equation*}
+[[m_1, m_2], m_3] = \bigl(0, 0, 0, 0, 0,\; (a_1 b_2 - a_2 b_1) c_3 - a_3 (b_1 c_2 - b_2 c_1)\bigr), \tag{18}
+\end{equation*}
+
+completely independent of the higher entries $(f_i, g_i, h_i)$.
+
+\begin{proposition}[{Cup-product triviality and determinantal criterion}]
+
+Let $p$ be a prime.
+
+\begin{enumerate}
+
+\item For every $k \ge 0$ and every pair of continuous homomorphisms $\alpha_1, \alpha_2 : G_{p, k} \to \mathbb{Z}/p\mathbb{Z}$, there exists a continuous map $f : G_{p, k} \to \mathbb{Z}/p\mathbb{Z}$ satisfying (3).
+
+\item For all continuous homomorphisms $\alpha_1, \alpha_2, \alpha_3 : G_p \to \mathbb{Z}/p\mathbb{Z}$, there exist continuous maps $f, g, h : G_p \to \mathbb{Z}/p\mathbb{Z}$ satisfying (3) for $(\alpha_1, \alpha_2)$, (3) for $(\alpha_2, \alpha_3)$, and (4) if and only if the determinantal relation (6) holds.
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+
+(1) Define $\Phi : F_{k+3} \to \mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$ by $\Phi(e_i) = (\alpha_1(\iota(e_i)), \alpha_2(\iota(e_i)), 0)$. Because every double commutator in $\mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$ is trivial, $\Phi([[e_0, e_1], e_2]) = 1$. By the universal property, $\Phi$ induces a continuous homomorphism $\tau : G_{p, k} \to \mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$. The first two coordinates of $\tau$ are continuous additive characters agreeing with $\alpha_1$ and $\alpha_2$ on all generators $\iota(e_i)$, hence coincide with $\alpha_1$ and $\alpha_2$ on $G_{p, k}$ by density. The third coordinate $f = \tau_3$ is continuous and satisfies $f(x y) = f(x) + f(y) + \alpha_1(x)\alpha_2(y)$.
+
+(2) Suppose $f, g, h : G_p \to \mathbb{Z}/p\mathbb{Z}$ satisfy (3) and (4). Then the map $\rho : G_p \to \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ defined by $\rho(x) = (\alpha_1(x), \alpha_2(x), \alpha_3(x), f(x), g(x), h(x))$ is a group homomorphism. Applying $\rho$ to $[[a, b], t] = 1$ and reading off the sixth coordinate via (18) gives
+
+\[
+(\alpha_1(a)\alpha_2(b) - \alpha_1(b)\alpha_2(a))\alpha_3(t) - \alpha_1(t)(\alpha_2(a)\alpha_3(b) - \alpha_2(b)\alpha_3(a)) = 0,
+\]
+
+which is (6). Conversely, suppose (6) holds. Define $\Phi : F_3 \to \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ on generators by $\Phi(e_i) = (\alpha_1(\iota(e_i)), \alpha_2(\iota(e_i)), \alpha_3(\iota(e_i)), 0, 0, 0)$ for $i \in \{0, 1, 2\}$. By (18) and (6), $\Phi([[e_0, e_1], e_2]) = 1$. Since $\mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ is a finite $p$-group, the universal property yields a continuous homomorphism $\rho : G_p \to \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ lifting $\Phi$. Its first three coordinates agree with $\alpha_1, \alpha_2, \alpha_3$ on $\{a, b, t\}$, hence everywhere on $G_p$, and its last three coordinates $(f, g, h)$ are continuous and satisfy (3) and (4).
+
+\end{proof}
+
+\subsection{Exact enumeration of essential triples and refutation}
+
+\begin{proposition}[{Exact count of essential triples}]
+
+For every prime $p$, the map $\chi \mapsto (\chi(\iota(e_i)))_{i=0}^{k+2}$ is a bijection $H^1(G_{p, k}, \mathbb{Z}/p\mathbb{Z}) \xrightarrow{\sim} (\mathbb{Z}/p\mathbb{Z})^{k+3}$ (of cardinality $p^{k+3}$). For $k = 0$, the exact number of triples $(\alpha_1, \alpha_2, \alpha_3) \in H^1(G_p, \mathbb{Z}/p\mathbb{Z})^3$ whose triple Massey product is essential is $E(p) = p^4(p - 1)^3(p + 1)^2$.
+
+\end{proposition}
+
+\begin{proof}
+
+Every vector $v \in (\mathbb{Z}/p\mathbb{Z})^{k+3}$ induces a homomorphism $F_{k+3} \to \mathbb{Z}/p\mathbb{Z}$ that vanishes on $[[e_0, e_1], e_2]$ because $\mathbb{Z}/p\mathbb{Z}$ is abelian, hence yields a unique continuous homomorphism $\chi_v : G_{p, k} \to \mathbb{Z}/p\mathbb{Z}$ with $\chi_v(\iota(e_i)) = v_i$ by the universal property and density. Thus $H^1(G_{p, k}, \mathbb{Z}/p\mathbb{Z}) \cong \mathbb{F}_p^{k+3}$.
+
+Now take $k = 0$. By Proposition~5.1(1)--(2), every triple $(\alpha_1, \alpha_2, \alpha_3) \in H^1(G_p, \mathbb{Z}/p\mathbb{Z})^3$ has defined triple Massey product, and that product is essential if and only if the corresponding triple of vectors $(u, v, w) \in (\mathbb{F}_p^3)^3$ satisfies
+
+\[
+\Delta(u, v, w) = (u_0 v_1 - u_1 v_0) w_2 - u_2 (v_0 w_1 - v_1 w_0) \ne 0.
+\]
+
+Decompose each vector into its $(a, b)$-plane component and its $t$-coordinate: $u = (\bar{u}, u_2)$, $v = (\bar{v}, v_2)$, $w = (\bar{w}, w_2)$ with $\bar{u}, \bar{v}, \bar{w} \in \mathbb{F}_p^2$ and $u_2, v_2, w_2 \in \mathbb{F}_p$. Partition according to $(\bar{v}, v_2)$:
+
+\begin{itemize}
+
+\item If $\bar{v} = (0, 0)$, then $\Delta(u, v, w) = 0$ identically, contributing $0$ triples.
+
+\item Fix any $\bar{v} \in \mathbb{F}_p^2 \setminus \{(0, 0)\}$ ($p^2 - 1$ choices) and any $v_2 \in \mathbb{F}_p$ ($p$ choices). Set $d_1 = u_0 v_1 - u_1 v_0$ and $d_2 = v_0 w_1 - v_1 w_0$. Then $\Delta(u, v, w) = d_1 w_2 - u_2 d_2 \ne 0$ says precisely that the $2 \times 2$ matrix $\bigl(\begin{smallmatrix} d_1 & u_2 \\ d_2 & w_2 \end{smallmatrix}\bigr)$ lies in $\mathrm{GL}_2(\mathbb{F}_p)$. The number of such quadruples $(d_1, d_2, u_2, w_2)$ is $|\mathrm{GL}_2(\mathbb{F}_p)| = (p^2 - 1)(p^2 - p)$ (there are $p^2 - 1$ nonzero choices for $(d_1, d_2)$, and for each such pair the linear form $(u_2, w_2) \mapsto d_1 w_2 - d_2 u_2$ is surjective onto $\mathbb{F}_p$, having kernel of size $p$ and hence $p^2 - p$ nonzero fibers). Finally, since $\bar{v} \ne (0, 0)$, the linear maps $\bar{u} \mapsto u_0 v_1 - u_1 v_0$ and $\bar{w} \mapsto v_0 w_1 - v_1 w_0$ are independently surjective from $\mathbb{F}_p^2$ onto $\mathbb{F}_p$, so each fiber over $(d_1, d_2)$ has exact size $p \cdot p = p^2$.
+
+\end{itemize}
+
+Multiplying the independent factors gives
+
+\[
+E(p) = (p^2 - 1) \cdot p \cdot (p^2 - 1)(p^2 - p) \cdot p^2 = p^4 (p^2 - 1)^2 (p - 1) = p^4 (p - 1)^3 (p + 1)^2.
+\]
+
+This proves Proposition~5.2 and completes the proof of Theorem~1.1(2)--(3).
+
+\end{proof}
+
+\begin{proof}[Proof of the refutation of Conjectures 1.4 and 7.3]
+
+Let $p$ be any odd prime (for instance, $p = 3$, where $E(3) = 10{,}368$ out of $3^9 = 19{,}683$). Then $G_p$ is a compact, Hausdorff, totally disconnected pro-$p$ group (Section~4.1) which is Frattini-resistant by Proposition~4.1. Let $\alpha, \beta, \tau : G_p \to \mathbb{Z}/p\mathbb{Z}$ be the dual basis characters sending $(a, b, t)$ to $(1, 0, 0)$, $(0, 1, 0)$, and $(0, 0, 1)$, respectively. By Proposition~5.1(1), there exist continuous maps $f_0, g_0 : G_p \to \mathbb{Z}/p\mathbb{Z}$ satisfying (3) for $(\alpha, \beta)$ and $(\beta, \tau)$. Yet $(\alpha(a)\beta(b) - \alpha(b)\beta(a))\tau(t) = 1 \ne 0 = \alpha(t)(\beta(a)\tau(b) - \beta(b)\tau(a))$, so by Proposition~5.1(2) no triple of continuous maps $(f, g, h)$ satisfies (3) and (4). Thus Conjecture~7.3 (and equivalently Conjecture~1.4) of Quadrelli \cite{Quadrelli2025} fails for every odd prime $p$ (and in every set-theoretic universe via universe lifting of $G_p$).
+
+\end{proof}
+
+\section{Open-Subgroup Torsion, Global Non-Cyclotomicity, and Direct Products}
+
+\subsection{Failure of absolute torsion-freeness and obstruction to global orientations}
+
+Let $p$ be any odd prime (in fact the torsion computation below works for every prime $p$, with $p \ne 2$ used only when stating Frattini-resistance of $G_p$). Consider the finite semidirect product
+
+\[
+Q_p = (\mathbb{Z}/p\mathbb{Z})^2 \ltimes (\mathbb{Z}/p\mathbb{Z})^{(\mathbb{Z}/p\mathbb{Z})^2}
+\]
+
+of order $p^{p^2 + 2}$, with group law $(v_1, f_1)(v_2, f_2) = (v_1 + v_2,\; q \mapsto f_1(q) + f_2(q + v_1))$ and inverse $(v, f)^{-1} = (-v,\; q \mapsto -f(q - v))$. Define elements $A, B \in Q_p$ by
+
+\[
+A = \bigl((1, 0),\; q \mapsto -\mathbf{1}_{q_1 = -1}\, q_2\bigr), \qquad B = \bigl((0, 1),\; 0\bigr),
+\]
+
+where $q = (q_1, q_2) \in (\mathbb{Z}/p\mathbb{Z})^2$ and $\mathbf{1}_{q_1 = -1}$ equals $1$ if $q_1 = -1$ and $0$ otherwise. Computing $U = [A, B] = A B A^{-1} B^{-1}$ gives $U = ((0, 0),\; q \mapsto \mathbf{1}_{q_1 = -1})$, because at $q$ the function coordinate is $-\mathbf{1}_{q_1 = -1} q_2 + \mathbf{1}_{q_1 = -1}(q_2 + 1) = \mathbf{1}_{q_1 = -1}$. Since translation by $(0, 1)$ leaves $q_1$ unchanged, $U$ commutes with $B$, so $[[A, B], B] = 1$. In addition, $B^p = ((0, 0), 0) = 1$, while $A^p = ((0, 0),\; q \mapsto -\sum_{k=0}^{p-1} \mathbf{1}_{q_1 + k = -1} q_2) = ((0, 0),\; q \mapsto -q_2)$, and therefore $[A^p, B]$ has function value at $(0, 0)$ equal to $-0 - (-1) = 1 \ne 0$.
+
+By the universal property of $G_p$, there is a continuous homomorphism $\Psi : G_p \to Q_p$ sending $a \mapsto A$, $b \mapsto B$, and $t \mapsto B$. Let $\pi : G_p \to (\mathbb{Z}/p\mathbb{Z})^2$ be the first coordinate of $\Psi$, let $K_p = \ker(\pi) \trianglelefteq G_p$ be the resulting normal open subgroup of index $p^2$ (note $\pi(a) = (1, 0)$ and $\pi(b) = \pi(t) = (0, 1)$), and define $\chi_0 : K_p \to \mathbb{Z}/p\mathbb{Z}$ by $\chi_0(g) = \Psi_2(g)(0, 0)$. For $x, y \in K_p$, $\Psi_1(x) = (0, 0)$, so $\chi_0(x y) = \Psi_2(x)(0, 0) + \Psi_2(y)((0, 0) + (0, 0)) = \chi_0(x) + \chi_0(y)$; thus $\chi_0$ is a continuous homomorphism on $K_p$. For each $i, k \ge 0$, define the elements
+
+\[
+u_i = a^i u a^{-i} \in K_p, \qquad w_{i, k} = a^i b^k t^{-k} a^{-i} \in K_p, \qquad z = [a^p, b] \in K_p,
+\]
+
+where $u = [a, b]$. Using $\Psi(u) = U$ and $\Psi(b^k t^{-k}) = 1$, we read off directly that $\chi_0(a^p) = 0$, $\chi_0(b^p) = 0$, $\chi_0(w_{i, k}) = 0$ for all $i, k$, $\chi_0(z) = 1$, and for $0 \le i < p$, $\chi_0(u_i) = \mathbf{1}_{i = p - 1}$ (since $\Psi_1(a^i) = (i, 0)$, and $i \equiv -1 \pmod p \iff i = p - 1$).
+
+\begin{lemma}[{Exact commutator factorization in $G_p$}]
+
+In $G_p$, for every $n, m \ge 1$, one has $[a^n, b] = u_{n-1} \dots u_0$, $[a, b^m] = \prod_{k=0}^{m-1} b^k u b^{-k}$ (ordered from $k = 0$ to $m - 1$), and $[a^n, b^m] = \prod_{i=n-1}^{0} a^i [a, b^m] a^{-i}$ (ordered from $i = n - 1$ down to $0$). Moreover, because $u$ commutes with $t$, one has $a^i b^k u b^{-k} a^{-i} = w_{i, k}\, u_i\, w_{i, k}^{-1}$ for all $i, k \ge 0$, and therefore
+
+\begin{equation*}
+[a^p, b^p] = \prod_{i=p-1}^{0} \prod_{k=0}^{p-1} w_{i, k}\, u_i\, w_{i, k}^{-1}. \tag{19}
+\end{equation*}
+
+\end{lemma}
+
+\begin{proof}
+
+For any $x, c \in G_p$, induction on $n \ge 1$ using $x^n c x^{-n} c^{-1} = x^{n-1}(x c x^{-1} c^{-1})x^{-(n-1)} \cdot (x^{n-1} c x^{-(n-1)} c^{-1})$ gives $[x^n, c] = \prod_{i=n-1}^{0} x^i [x, c] x^{-i}$. Applying this with $(x, c) = (a, b)$ gives $[a^n, b] = u_{n-1} \dots u_0$, and with $(x, c) = (a, b^m)$ gives $[a^n, b^m] = \prod_{i=n-1}^{0} a^i [a, b^m] a^{-i}$. Likewise, induction on $m \ge 1$ using $a b^{m+1} a^{-1} b^{-(m+1)} = (a b^m a^{-1} b^{-m}) \cdot b^m(a b a^{-1} b^{-1})b^{-m}$ yields $[a, b^m] = \prod_{k=0}^{m-1} b^k u b^{-k}$. Since $u t = t u$, we have $t^{-k} u t^k = u$ for every $k \ge 0$, and hence
+
+\[
+w_{i, k}\, u_i\, w_{i, k}^{-1} = (a^i b^k t^{-k} a^{-i})(a^i u a^{-i})(a^i t^k b^{-k} a^{-i}) = a^i b^k (t^{-k} u t^k) b^{-k} a^{-i} = a^i b^k u b^{-k} a^{-i}.
+\]
+
+Setting $n = m = p$ and substituting into $[a^p, b^p] = \prod_{i=p-1}^{0} \prod_{k=0}^{p-1} a^i b^k u b^{-k} a^{-i}$ yields (19).
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.4(1)]
+
+Retain $K_p$, $\chi_0$, and $z = [a^p, b] = u_{p-1} \dots u_0 \in K_p$. First, since $\chi_0 : K_p \to \mathbb{Z}/p\mathbb{Z}$ is a continuous homomorphism into an abelian group, $\ker(\chi_0)$ contains $\overline{[K_p, K_p]}$; as $\chi_0(z) = 1 \ne 0$, we have $z \notin \overline{[K_p, K_p]}$. Second, work modulo the closed normal subgroup $D = \overline{[K_p, K_p]}$ of $K_p$ (so $K_p / D$ is abelian). Since $a^p, b^p \in K_p$, the left-hand side $[a^p, b^p]$ of (19) lies in $D$. On the right-hand side of (19), every $u_i$ and every $w_{i, k}$ lies in $K_p$, so $w_{i, k} u_i w_{i, k}^{-1} \equiv u_i \pmod D$, and hence
+
+\[
+1 \equiv [a^p, b^p] \equiv \prod_{i=p-1}^{0} u_i^p \equiv \left(\prod_{i=p-1}^{0} u_i\right)^p = z^p \pmod D.
+\]
+
+Thus $z^p \in \overline{[K_p, K_p]}$, proving that the abelianization $K_p / \overline{[K_p, K_p]}$ has nontrivial $p$-torsion and hence $G_p$ is not absolutely torsion-free in the sense of W\"urfel \cite{Wurfel1985}.
+
+Third, suppose toward a contradiction that $\beta : G_p \to \mathbb{Z}/p\mathbb{Z}$ is a \emph{global} continuous homomorphism and $\xi : K_p \to \mathbb{Z}/p^2\mathbb{Z}$ is a continuous map such that $(\beta|_{K_p}, \xi)$ is a twisted modulo-$p^2$ lift of $\chi_0$ on $K_p$. Note that whenever $x \in K_p$ satisfies $\beta(x) = 0$, we have $\xi(x y) = \xi(x) + \xi(y)$ for all $y \in K_p$ and $\xi(x^{-1}) = -\xi(x)$; and whenever $w, g \in K_p$ satisfy $\chi_0(w) = 0$ and $\beta(g) = 0$, expanding $\xi(w g w^{-1})$ via (8) and Lemma~2.3(1) yields
+
+\[
+\begin{aligned}
+\xi(w g w^{-1}) &= \xi(w) + \xi(g) + \iota_p(\beta(w)\chi_0(g)) - \xi(w) + \iota_p(0) + \iota_p((\beta(w) + 0) \cdot 0) \\
+&= \xi(g) + \iota_p(\beta(w)\chi_0(g)).
+\end{aligned}
+\]
+
+Now, because $\beta$ is defined globally on $G_p$ into the abelian group $\mathbb{Z}/p\mathbb{Z}$ of exponent $p$, we have:
+
+\begin{itemize}
+
+\item $\beta(a^p) = p\,\beta(a) = 0$ and $\beta(b^p) = p\,\beta(b) = 0$, whence $\xi([a^p, b^p]) = \xi(a^p) + \xi(b^p) - \xi(a^p) - \xi(b^p) = 0$;
+
+\item $\beta(u_i) = \beta(a^i [a, b] a^{-i}) = 0$ for every $i$, and $\beta(w_{i, k} u_i w_{i, k}^{-1}) = \beta(u_i) = 0$ for all $i, k$;
+
+\item $\beta(w_{i, k}) = k\,(\beta(b) - \beta(t))$ for all $i, k$ (independent of $i$ and linear in $k$).
+
+\end{itemize}
+
+Applying $\xi$ to (19) therefore gives in $\mathbb{Z}/p^2\mathbb{Z}$:
+
+\[
+\begin{aligned}
+0 = \xi([a^p, b^p]) &= \sum_{i=0}^{p-1} \sum_{k=0}^{p-1} \Bigl(\xi(u_i) + \iota_p\bigl(k(\beta(b) - \beta(t))\chi_0(u_i)\bigr)\Bigr) \\
+&= \sum_{i=0}^{p-1} p\,\xi(u_i) + \iota_p\left(\overline{\binom{p}{2}}(\beta(b) - \beta(t))\sum_{i=0}^{p-1}\chi_0(u_i)\right).
+\end{aligned}
+\]
+
+Because $p$ is odd, $\overline{\binom{p}{2}} = 0$ in $\mathbb{Z}/p\mathbb{Z}$. Meanwhile $p\,\xi(u_i) = \iota_p(\chi_0(u_i)) = \iota_p(\mathbf{1}_{i = p - 1})$, so the entire sum collapses to $0 = \iota_p(1)$, contradicting injectivity of $\iota_p$.
+
+Finally, by Proposition~4.1, $\chi_0$ \emph{does} admit a continuous local twisted modulo-$p^2$ lift $(\beta_K, \xi)$ on $K_p$ (necessarily with $\beta_K$ not extendable to $G_p$).
+
+\end{proof}
+
+\begin{example}[{Explicit closed-form local twisted lift on $K_p$}]
+
+It is illuminating to display the local twisted lift $(\beta_K, \xi)$ of $\chi_0$ on $K_p$ explicitly and see how it reconciles (19) with $\xi(z^p) = \iota_p(1) \ne 0$. On $X = K_p \backslash G_p \cong (\mathbb{Z}/p\mathbb{Z})^2$ with basepoint $x_0 = (0, 0)$, $\sigma_a(i, j) = (i + 1, j)$, and $\sigma_b(i, j) = \sigma_t(i, j) = (i, j + 1)$ (so $\sigma_u = \mathrm{id}_X$), the Schreier cocycle of $\chi_0$ is $C_a(p - 1, j) = -j \bmod p$, $C_a(i, j) = 0$ for $i \ne p - 1$, and $C_b = C_t = 0$, giving $C_u(i, j) = \mathbf{1}_{i = p - 1}$. Using canonical lifts in $\{0, \dots, p - 1\}$, we obtain $\widehat{U}(p - 1, 0) = 0 - (p - 1) = 1 - p$, $\widehat{U}(p - 1, j) = 1$ for $1 \le j \le p - 1$, and $\widehat{U}(i, j) = 0$ for $i \ne p - 1$. Hence $\widehat{R}(x) = \widehat{U}(x) - \widehat{U}(\sigma_t(x))$ equals $-p$ at $(p - 1, 0)$, $+p$ at $(p - 1, p - 1)$, and $0$ everywhere else. Setting $f_a = f_b = f_t = 0$ and $\beta_t = \rho_0$ directly, namely $\beta_t(p - 1, 0) = -1$, $\beta_t(p - 1, p - 1) = 1$, and $\beta_t(i, j) = 0$ elsewhere (which is the coboundary $r(x) - r(\sigma_t(x))$ of $r(i, j) = -\mathbf{1}_{(i, j) = (p - 1, 0)}$), satisfies (16) identically with zero correction $f$. Evaluating the resulting wreath-product lift on $K_p$ at $x_0 = (0, 0)$ yields:
+
+\begin{itemize}
+
+\item $\beta_K(u_{p-1}) = 0$, $\chi_0(u_{p-1}) = 1$, $\xi(u_{p-1}) = \xi(z) = 1 - p \bmod p^2$ (that is, $7 \bmod 9$ for $p = 3$, $21 \bmod 25$ for $p = 5$, $43 \bmod 49$ for $p = 7$, and $111 \bmod 121$ for $p = 11$), and $\xi(z^p) = p(1 - p) \equiv p \not\equiv 0 \pmod{p^2}$;
+
+\item $\beta_K(b t^{-1}) = 0$, whereas $\beta_K(w_{p-1, k}) = 1 \in \mathbb{Z}/p\mathbb{Z}$ for \emph{every} $1 \le k \le p - 1$ (non-extendability to $G_p$ is already visible from the $G_p$-conjugate pair $b t^{-1}$ and $w_{p-1, 1} = a^{p-1}(b t^{-1})a^{-(p-1)}$, and in contrast to the linear law $k c$ of any global character, $\beta_K(w_{p-1, k})$ is the \emph{step function} $\mathbf{1}_{1 \le k \le p - 1}$ because $b^k t^{-k}$ steps from $(p - 1, 0)$ up to $(p - 1, k)$ and back, crossing $(p - 1, 0)$ once without reaching $(p - 1, p - 1)$);
+
+\item consequently, in the $i = p - 1$ block of (19), $\xi(w_{p-1, 0} u_{p-1} w_{p-1, 0}^{-1}) = 1 - p$ while each of the $p - 1$ terms $1 \le k \le p - 1$ receives the nonzero commutator twist $\xi([w_{p-1, k}, u_{p-1}]) = p$ and equals $(1 - p) + p = 1$, so the sum over $k = 0, \dots, p - 1$ is $(1 - p) + (p - 1) \cdot 1 = 0 = \xi([a^p, b^p])$ in $\mathbb{Z}/p^2\mathbb{Z}$, escaping the vanishing sum $\sum_{k=0}^{p-1} k = \binom{p}{2} \equiv 0 \pmod p$.
+
+\end{itemize}
+
+\end{example}
+
+\subsection{Direct product with \texorpdfstring{$\mathbb{Z}_p$}{Zp} and the converse restoration theorem}
+
+We first note an elementary Pontryagin character separation lemma for finite abelian $p$-groups.
+
+\begin{lemma}[{Cyclic character separation in finite abelian $p$-groups}]
+
+Let $p$ be a prime, let $A$ be a finite abelian $p$-group, and let $a_0 \in A$ satisfy $a_0 \ne 1$ and $a_0^p = 1$. Then there exist an integer $M \ge 0$ and a homomorphism $\varphi : A \to \mathbb{Z}/p^{M+1}\mathbb{Z}$ with $\varphi(a_0) \ne 0$.
+
+\end{lemma}
+
+\begin{proof}
+
+Write $|A| = p^{M+1}$ (with $M \ge 0$ since $a_0 \ne 1$), so $a^{p^{M+1}} = 1$ for all $a \in A$. Define $\varphi_0 : \langle a_0 \rangle \to \mathbb{Z}/p^{M+1}\mathbb{Z}$ by $\varphi_0(a_0^k) = k p^M \bmod p^{M+1}$ (well defined because $a_0$ has exact order $p$, and $\varphi_0(a_0) = p^M \not\equiv 0 \pmod{p^{M+1}}$). Given any proper subgroup $B < A$ and any homomorphism $\varphi : B \to \mathbb{Z}/p^{M+1}\mathbb{Z}$, pick $z \in A \setminus B$; since $z$ has $p$-power order, taking the largest power of $z$ outside $B$ yields $y \in A \setminus B$ with $y^p \in B$. Set $u = \varphi(y^p) \in \mathbb{Z}/p^{M+1}\mathbb{Z}$. Since $(y^p)^{p^M} = y^{p^{M+1}} = 1$, we have $p^M u = 0$ in $\mathbb{Z}/p^{M+1}\mathbb{Z}$, which means $p \mid \widehat{u}$ (where $\widehat{u} \in \{0, \dots, p^{M+1} - 1\}$). Put $c = (\widehat{u}/p) \bmod p^{M+1}$, so $p c = u$. On $B' = B\langle y \rangle > B$, define $\varphi'(b y^k) = \varphi(b) + k c$: if $b_1 y^{k_1} = b_2 y^{k_2}$, then $y^{k_1 - k_2} = b_1^{-1} b_2 \in B$, which forces $k_1 - k_2 = p q$ for some $q \in \mathbb{Z}$ (as $y \notin B$, $y^p \in B$, and $p$ is prime), hence $b_2 = b_1 (y^p)^q$ and $\varphi(b_2) + k_2 c = \varphi(b_1) + q u + k_2 c = \varphi(b_1) + (p q + k_2)c = \varphi(b_1) + k_1 c$. Thus $\varphi'$ is a well-defined homomorphism strictly enlarging the domain; iterating until $B = A$ completes the proof.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.4(2)]
+
+Let $p$ be an odd prime (note Parts (a) and (c) below hold for $p = 2$ as well).
+
+\emph{(a) $\mathbb{Z}_p$ is a Frattini-resistant pro-$p$ group.} Realize $\mathbb{Z}_p = \mathcal{G}_p\langle e_0 \mid \emptyset \rangle$, with topological generator $z_0 = \iota(e_0)$; since $F_1 \cong \mathbb{Z}$ is abelian and $\iota(F_1)$ is dense, $\mathbb{Z}_p$ is abelian. Let $S \subseteq \mathbb{Z}_p$ be finite, $H = \overline{\langle S \rangle}$, and $x \in \mathbb{Z}_p$ with $x^p \in \Phi(H)$. Suppose $x \notin H$. Since $H$ is closed, property (1) of Section~4.1 gives $N \in \mathcal{N}_p(\{0\}, \emptyset)$ such that no $h \in H$ satisfies $\mathrm{ev}_N(h) = \mathrm{ev}_N(x)$. Writing $|F_1 / N| = p^m$, the homomorphism $F_1 \to \mathbb{Z}/p^m\mathbb{Z}$ sending $e_0 \mapsto 1$ has kernel $\langle e_0^{p^m} \rangle \le N$. Let $\psi : \mathbb{Z}_p \to \mathbb{Z}/p^{m+1}\mathbb{Z}$ be the continuous homomorphism sending $z_0 \mapsto 1$, and let $\mathrm{red} : \mathbb{Z}/p^{m+1}\mathbb{Z} \to \mathbb{Z}/p^m\mathbb{Z}$ be reduction modulo $p^m$. If $h \in H$ satisfied $\mathrm{red}(\psi(h)) = \mathrm{red}(\psi(x))$, density of $\iota(F_1)$ would imply $\mathrm{ev}_N(h) = \mathrm{ev}_N(x)$, impossible. On the other hand, because $\mathbb{Z}_p$ is abelian, the closed subgroup $\psi^{-1}(p\,\psi(H))$ contains $h^p$ and $[h_1, h_2] = 1$ for all $h, h_1, h_2 \in H$, hence contains $\Phi(H)$. From $x^p \in \Phi(H)$ we obtain $h \in H$ with $p\,\psi(x) = \psi(x^p) = p\,\psi(h)$ in $\mathbb{Z}/p^{m+1}\mathbb{Z}$, so $p(\psi(x) - \psi(h)) = 0$ in $\mathbb{Z}/p^{m+1}\mathbb{Z}$, which implies $\mathrm{red}(\psi(x) - \psi(h)) = 0$, a contradiction.
+
+\emph{(b) $G_p \times \mathbb{Z}_p$ is not Frattini-resistant.} By Proposition~4.1, $G_p$ is Frattini-resistant for odd $p$. Let $z_0$ be the topological generator of $\mathbb{Z}_p$ and $\zeta : \mathbb{Z}_p \to \mathbb{Z}/p\mathbb{Z}$ the continuous homomorphism with $\zeta(z_0) = 1$. Retain $K_p, \chi_0, u_i, w_{i, k}$ from Section~6.1, and in $G_p \times \mathbb{Z}_p$ consider the finite set
+
+\[
+S = \bigl\{(a^p, 1),\; (b^p, 1)\bigr\} \cup \bigl\{\widetilde{u}_i : 0 \le i < p\bigr\} \cup \bigl\{\widetilde{w}_{i, k} : 0 \le i < p,\; 0 \le k < p\bigr\},
+\]
+
+where $\widetilde{u}_i = (u_i, 1)$ for $0 \le i < p - 1$, $\widetilde{u}_{p-1} = (u_{p-1}, z_0)$, and $\widetilde{w}_{i, k} = (w_{i, k}, 1)$. Let $H = \overline{\langle S \rangle} \le G_p \times \mathbb{Z}_p$. For any $g \in H$ and any $f_0, \dots, f_{p-1} \in H$, the product $\prod_{k=0}^{p-1} f_k g f_k^{-1}$ is congruent modulo $[H, H] \le \Phi(H)$ to $g^p \in \Phi(H)$, hence lies in $\Phi(H)$. Therefore the element
+
+\[
+P = \prod_{i=p-1}^{0} \prod_{k=0}^{p-1} \widetilde{w}_{i, k}\,\widetilde{u}_i\,\widetilde{w}_{i, k}^{-1}
+\]
+
+lies in $\Phi(H)$. By (19), the first coordinate of $P$ is $[a^p, b^p]$, while the second coordinate of $P$ is $z_0^p$ (only the $i = p - 1$ factor contributes, and each of its $p$ conjugates has second coordinate $z_0$). Since $[(a^p, 1), (b^p, 1)] = ([a^p, b^p], 1) \in \Phi(H)$, we deduce
+
+\[
+(1, z_0)^p = (1, z_0^p) = ([a^p, b^p], 1)^{-1} P \in \Phi(H).
+\]
+
+However, consider the subgroup $L = \{(g, w) \in K_p \times \mathbb{Z}_p : \chi_0(g) = \zeta(w)\} \le G_p \times \mathbb{Z}_p$. Because $K_p$ is clopen in $G_p$ and $\chi_0, \zeta$ are continuous into the discrete group $\mathbb{Z}/p\mathbb{Z}$, $L$ is closed in $G_p \times \mathbb{Z}_p$. Every element of $S$ lies in $L$: $\chi_0(a^p) = \chi_0(b^p) = \chi_0(w_{i, k}) = 0 = \zeta(1)$, $\chi_0(u_i) = 0 = \zeta(1)$ for $i < p - 1$, and $\chi_0(u_{p-1}) = 1 = \zeta(z_0)$. Thus $H \le L$. Yet $(1, z_0) \notin L$ because $\chi_0(1) = 0 \ne 1 = \zeta(z_0)$, so $(1, z_0) \notin H$. Hence $G_p \times \mathbb{Z}_p$ is not Frattini-resistant.
+
+\emph{(c) Converse restoration principle.} Let $G$ be any pro-$p$ group such that $G \times \mathbb{Z}_p$ is Frattini-resistant, let $S \subseteq G$ be finite, put $H = \overline{\langle S \rangle}$, and suppose toward a contradiction that $x \in H$ satisfies $x^p \in \overline{[H, H]}$ while $x \notin \overline{[H, H]}$. By Lemma~2.2(1), choose an open normal subgroup $N \trianglelefteq G$ such that the open neighborhood $\{x z^{-1} : z \in N\}$ is disjoint from $\overline{[H, H]}$; writing $q_N : G \to G / N$, we have $q_N(x) \notin q_N(\overline{[H, H]})$ (if $q_N(x) = q_N(d)$ with $d \in \overline{[H, H]}$, then $z = d^{-1} x \in N$ gives $d = x z^{-1} \notin \overline{[H, H]}$, impossible). Let $Q_1 = q_N(H) \le G / N$ and $D_1 = q_N(\overline{[H, H]}) \trianglelefteq Q_1$. Then $A = Q_1 / D_1$ is a finite abelian $p$-group, the induced continuous homomorphism $\pi_H : H \to A$ sends $x$ to a nontrivial element $a_0 = \pi_H(x) \ne 1$, and $a_0^p = \pi_H(x^p) = 1$ since $x^p \in \overline{[H, H]}$.
+
+By Lemma~6.3, there exist $M \ge 0$ and a homomorphism $\varphi_A : A \to \mathbb{Z}/p^{M+1}\mathbb{Z}$ with $\varphi_A(a_0) \ne 0$. Set $\psi_H = \varphi_A \circ \pi_H : H \to \mathbb{Z}/p^{M+1}\mathbb{Z}$ (a continuous homomorphism with $\psi_H(x) \ne 0$), and let $\zeta_M : \mathbb{Z}_p \to \mathbb{Z}/p^{M+1}\mathbb{Z}$ be the continuous homomorphism with $\zeta_M(z_0) = 1$. Form the finite graph-lifted subset
+
+\[
+\widetilde{S} = \bigl\{(s, z_0^{\widehat{\psi_H(s)}}) : s \in S\bigr\} \subseteq G \times \mathbb{Z}_p, \qquad \widetilde{H} = \overline{\langle \widetilde{S} \rangle} \le G \times \mathbb{Z}_p,
+\]
+
+where $\widehat{\psi_H(s)} \in \{0, \dots, p^{M+1} - 1\}$. First, the subgroup $L_M = \{(g, w) \in H \times \mathbb{Z}_p : \psi_H(g) = \zeta_M(w)\}$ is closed in $G \times \mathbb{Z}_p$ (since $H$ is closed and $\psi_H, \zeta_M$ are continuous) and contains $\widetilde{S}$, so $\widetilde{H} \le L_M$. Second, because $\mathbb{Z}_p$ is compact and $\widetilde{H}$ is closed, the first projection $\mathrm{pr}_1(\widetilde{H})$ is a closed subgroup of $G$ containing $S$, hence contains $H$: for every $h \in H$ there exists $w_h \in \mathbb{Z}_p$ with $(h, w_h) \in \widetilde{H}$. Third, since $\mathbb{Z}_p$ is abelian, for all $h_1, h_2 \in H$ we have $([h_1, h_2], 1) = [(h_1, w_{h_1}), (h_2, w_{h_2})] \in \Phi(\widetilde{H})$; by closedness of $\Phi(\widetilde{H})$, $(d, 1) \in \Phi(\widetilde{H})$ for every $d \in \overline{[H, H]}$. Now choose $w_x \in \mathbb{Z}_p$ with $(x, w_x) \in \widetilde{H}$. Then $\zeta_M(w_x) = \psi_H(x) \ne 0$ (since $(x, w_x) \in L_M$), while
+
+\[
+(1, w_x)^p = (x^p, 1)^{-1} (x, w_x)^p \in \Phi(\widetilde{H})
+\]
+
+because $x^p \in \overline{[H, H]}$ and $(x, w_x) \in \widetilde{H}$. By Frattini-resistance of $G \times \mathbb{Z}_p$, $(1, w_x) \in \widetilde{H} \le L_M$, forcing $\zeta_M(w_x) = \psi_H(1) = 0$, a contradiction.
+
+\end{proof}
+
+\section{Degenerate Two-Generator Sharpness and Higher-Rank Families}
+
+\subsection{Failure of Frattini-resistance under the identification \texorpdfstring{$t = b$}{t = b}}
+
+\begin{proposition}[{All-prime failure on $B_p = \langle a, b \mid [[a, b], b] = 1 \rangle_{\mathrm{pro}\text{-}p}$}]
+
+For every prime $p$ (both $p = 2$ and odd $p$), $B_p$ is a pro-$p$ group admitting an essential triple Massey product $\langle \alpha_0, \alpha_1, \alpha_1 \rangle$, yet $B_p$ is not Frattini-resistant.
+
+\end{proposition}
+
+\begin{proof}
+
+Write $a = \iota(e_0)$ and $b = \iota(e_1)$ in $B_p$, and let $\alpha_0, \alpha_1 : B_p \to \mathbb{Z}/p\mathbb{Z}$ be the dual basis characters ($\alpha_0(a) = \alpha_1(b) = 1$, $\alpha_0(b) = \alpha_1(a) = 0$).
+
+\emph{Essential triple Massey product.} Sending $a \mapsto (1, 0, 0)$ and $b \mapsto (0, 1, 0)$ in $\mathbb{U}_3(\mathbb{Z}/p\mathbb{Z})$ gives a continuous second-superdiagonal map $f_0$ for $(\alpha_0, \alpha_1)$. To construct a continuous second-superdiagonal map $g_0$ for $(\alpha_1, \alpha_1)$ valid uniformly for \emph{every} prime $p$ (including $p = 2$, where $2$ is not invertible), let $\rho_2 : B_p \to \mathbb{Z}/p^2\mathbb{Z}$ be the continuous homomorphism sending $a \mapsto 0$ and $b \mapsto 1$ (into the abelian finite $p$-group $\mathbb{Z}/p^2\mathbb{Z}$), so $\pi_p(\rho_2(x)) = \alpha_1(x)$. For $u \in \mathbb{Z}/p^2\mathbb{Z}$ with canonical lift $\widehat{u} \in \{0, \dots, p^2 - 1\}$, define $T(u) = \bigl(\widehat{u}(\widehat{u} - 1)/2\bigr) \bmod p$. For every $m, n \ge 0$, $\binom{m+n}{2} = \binom{m}{2} + \binom{n}{2} + m n$; in particular, since $p \mid \binom{p^2}{2} = p^2(p^2 - 1)/2$ for \emph{every} prime $p$ (at $p = 2$, $\binom{4}{2} = 6 = 2 \cdot 3$; for odd $p$, $2 \mid p^2 - 1$), we have $\binom{n + p^2}{2} \equiv \binom{n}{2} \pmod p$. Since $\widehat{u} + \widehat{v}$ equals either $\widehat{u + v}$ or $\widehat{u + v} + p^2$, the continuous map $g_0(x) = T(\rho_2(x))$ satisfies
+
+\[
+g_0(x y) = T(\rho_2(x) + \rho_2(y)) = g_0(x) + g_0(y) + \alpha_1(x)\alpha_1(y)
+\]
+
+for all $x, y \in B_p$. On the other hand, if $(f, g, h)$ satisfied (3) and (4) for $(\alpha_0, \alpha_1, \alpha_1)$, applying the resulting homomorphism $\rho_4 : B_p \to \mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$ to $[[a, b], b] = 1$ and evaluating the sixth coordinate via (18) would give $(\alpha_0(a)\alpha_1(b) - \alpha_1(a)\alpha_0(b))\alpha_1(b) - \alpha_0(b)(\alpha_1(a)\alpha_1(b) - \alpha_1(b)\alpha_1(a)) = 1 = 0$, impossible.
+
+\emph{Failure of Frattini-resistance for every prime $p$.} For each integer $k \ge 0$, set $b_k = a^k b a^{-k} \in B_p$. The relation $[[a, b], b] = 1$ says $(a b a^{-1} b^{-1}) b = b (a b a^{-1} b^{-1})$; right-multiplying by $b$ yields $b_1 b_0 = b_0 b_1$, and conjugating by $a^k$ shows that adjacent conjugates commute:
+
+\[
+b_{k+1} b_k = b_k b_{k+1} \qquad (k \ge 0),
+\]
+
+whereas non-adjacent conjugates $b_k, b_{k+2}$ do \emph{not} commute. Set $y = b_1$, $z = b_2$, $s = b_0 b_3$, $S = \{s, y z, y^p, z^p\}$, $H = \overline{\langle S \rangle}$, and $x = s z s^{-1} y$. Because $b_3$ commutes with $b_2 = z$, we have $s z s^{-1} = b_0 b_2 b_0^{-1}$; and because $b_0$ commutes with $b_1 = y$ and $b_1$ commutes with $b_2$, the elements $s z s^{-1} = b_0 b_2 b_0^{-1}$ and $y = b_0 b_1 b_0^{-1}$ commute with each other. Using also $y z = z y$, we obtain for \emph{every} prime $p$:
+
+\[
+x^p = (s z s^{-1})^p y^p = s z^p s^{-1} y^p = [s, z^p]\,(z^p y^p) = [s, z^p]\,(y z)^p \in \Phi(H),
+\]
+
+since $s, z^p, y z \in H$.
+
+To prove $x \notin H$, construct the finite $p$-group $D_p = \mathbb{Z}/p^3\mathbb{Z} \times (\mathbb{Z}/p\mathbb{Z})^{\mathbb{Z}/p^3\mathbb{Z}} \times \mathbb{Z}/p\mathbb{Z}$ of order $p^{p^3 + 4}$ (note $p^3 \ge 8$ for every prime $p \ge 2$, keeping the indices $0, 1, 2, 3, 4, 5 \in \mathbb{Z}/p^3\mathbb{Z}$ pairwise distinct even at $p = 2$) with group law
+
+\[
+\begin{aligned}
+(r_1, u_1, c_1)(r_2, u_2, c_2) &= \Biggl(r_1 + r_2,\; i \mapsto u_1(i) + u_2(i - r_1), \\
+&\qquad\quad c_1 + c_2 + \sum_{k \in \mathbb{Z}/p^3\mathbb{Z}} u_1(k)\, u_2(k + 2 - r_1)\Biggr),
+\end{aligned}
+\]
+
+identity $(0, 0, 0)$, and inverse $(-r,\; i \mapsto -u(i + r),\; -c + \sum_k u(k) u(k + 2))$ (which is the semidirect product of $\mathbb{Z}/p^3\mathbb{Z}$ with a central extension of $(\mathbb{Z}/p\mathbb{Z})^{p^3}$ by $\mathbb{Z}/p\mathbb{Z}$ whose bilinear $2$-cocycle pairs $e_k$ with $e_{k+2}$). Let $e_r : \mathbb{Z}/p^3\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z}$ denote the indicator of $r \bmod p^3$, and put $q_a = (1, 0, 0)$ and $q_b = (0, e_0, 0)$ in $D_p$. Then $q_a^r q_b q_a^{-r} = (0, e_r, 0)$ for all $r \ge 0$, and $(0, e_r, 0)(0, e_q, 0) = (0, e_r + e_q, \mathbf{1}_{q \equiv r + 2 \pmod{p^3}})$. Since $p^3 \ge 8$, neither $0 \equiv 3$ nor $1 \equiv 2$ holds modulo $p^3$, so $(0, e_1, 0)$ and $(0, e_0, 0)$ commute, giving $[[q_a, q_b], q_b] = 1$. Let $\pi_D : B_p \to D_p$ be the induced continuous homomorphism sending $a \mapsto q_a$ and $b \mapsto q_b$, so $\pi_D(b_r) = (0, e_r, 0)$. Consider the subset
+
+\[
+\begin{aligned}
+A_{\mathrm{sub}} = \bigl\{(0, u, c) \in D_p :\;& u(0) = u(3),\; u(1) = u(2), \\
+& u(k) = 0 \text{ for } k \notin \{0, 1, 2, 3\},\; c = u(0) u(2)\bigr\}.
+\end{aligned}
+\]
+
+For $(0, u, u(0)u(2))$ and $(0, v, v(0)v(2))$ in $A_{\mathrm{sub}}$, since $4, 5 \notin \{0, 1, 2, 3\}$ in $\mathbb{Z}/p^3\mathbb{Z}$, we have $v(4) = v(5) = 0$ and $\sum_k u(k)v(k + 2) = u(0)v(2) + u(1)v(3) = u(0)v(2) + u(2)v(0)$, whence $u(0)u(2) + v(0)v(2) + u(0)v(2) + u(2)v(0) = (u(0) + v(0))(u(2) + v(2))$ and similarly for inverses; thus $A_{\mathrm{sub}}$ is a subgroup of $D_p$. Every generator in $S$ maps into $A_{\mathrm{sub}}$: $\pi_D(s) = (0, e_0 + e_3, 0)$, $\pi_D(y z) = (0, e_1 + e_2, 0)$, and $\pi_D(y^p) = \pi_D(z^p) = (0, 0, 0)$. Hence $\pi_D(H) \subseteq A_{\mathrm{sub}}$. However, since $0 + 2 = 2$ in $\mathbb{Z}/p^3\mathbb{Z}$, we have $(0, e_0, 0)(0, e_2, 0)(0, e_0, 0)^{-1} = (0, e_2, 1)$ and therefore
+
+\[
+\pi_D(x) = \pi_D(b_0 b_2 b_0^{-1} b_1) = (0, e_2, 1)(0, e_1, 0) = (0, e_1 + e_2, 1) \notin A_{\mathrm{sub}},
+\]
+
+because $(e_1 + e_2)(0) \cdot (e_1 + e_2)(2) = 0 \cdot 1 = 0 \ne 1$. Thus $x \notin H$, proving that $B_p$ is not Frattini-resistant for any prime $p$.
+
+\end{proof}
+
+\subsection{Infinite family across all minimal generator ranks and structural summary}
+
+\begin{proof}[Proof of Theorem~1.4(4)]
+
+Let $p$ be any prime and $k \ge 0$. We proved in Section~4.1 that $G_{p, k}$ is a compact, Hausdorff, totally disconnected pro-$p$ group, in Propositions 4.1 and 4.2 that $G_{p, k}$ is Frattini-resistant if and only if $p \ne 2$, and in Proposition~5.2 that $|H^1(G_{p, k}, \mathbb{Z}/p\mathbb{Z})| = p^{k+3}$. Taking the first three dual basis characters $\chi_0, \chi_1, \chi_2 : G_{p, k} \to \mathbb{Z}/p\mathbb{Z}$ ($\chi_r(\iota(e_j)) = \delta_{r, j}$), Proposition~5.1(1) gives continuous second-superdiagonal lifts for $(\chi_0, \chi_1)$ and $(\chi_1, \chi_2)$, while (18) applied to $[[\iota(e_0), \iota(e_1)], \iota(e_2)] = 1$ rules out any lift $(f, g, h)$ to $\mathbb{U}_4(\mathbb{Z}/p\mathbb{Z})$, so $\langle \chi_0, \chi_1, \chi_2 \rangle$ is essential on $G_{p, k}$. Finally, if $q : G_{p, k_1} \to G_{p, k_2}$ were a continuous surjective homomorphism, precomposition $\chi \mapsto \chi \circ q$ would inject $H^1(G_{p, k_2}, \mathbb{Z}/p\mathbb{Z})$ into $H^1(G_{p, k_1}, \mathbb{Z}/p\mathbb{Z})$, giving $p^{k_2 + 3} \le p^{k_1 + 3}$, impossible when $k_1 < k_2$. In particular, for $k_1 \ne k_2$, $G_{p, k_1}$ and $G_{p, k_2}$ admit no continuous group isomorphism.
+
+\end{proof}
+
+Table~2 synthesizes the complete structural separation across the pro-$p$ groups analyzed in this paper and contrasts them with $1$-cyclotomic pro-$p$ groups \cite{MerkurjevScavia2025,Quadrelli2024,Quadrelli2025}.
+
+\begin{table}[ht]
+\centering
+\caption{Structural separation of Frattini-resistance (FR), local twisted modulo-$p^2$ lifting (8) (at $p = 2$, $\beta = \chi$ and $\xi(x) = \widehat{\chi(x)} \bmod 4$ satisfy (8) for every $\chi$), global $1$-cyclotomicity, W\"urfel absolute torsion-freeness, and essential triple Massey products across the pro-$p$ group families of Theorems~1.1--1.4.}
+\label{tab:landscape}
+{\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+Pro-$p$ group family & Rank & FR & Local lift & $1$-cyclotomic & Abs.\ TF & Ess.\ Massey \\
+\hline
+$G_p$ ($p$ odd) & $3$ & Yes & Yes & No & No & Yes ($E(p)$) \\
+$G_2$ ($p = 2$) & $3$ & No & Yes & No & No & Yes ($144/512$) \\
+$G_{p, k}$ ($p$ odd, $k \ge 1$) & $k + 3$ & Yes & Yes & No & No & Yes \\
+$G_p \times \mathbb{Z}_p$ ($p$ odd) & $4$ & No & No & No & No & Yes \\
+$B_p$ (every prime $p$) & $2$ & No & Only $p = 2$ & No & No & Yes \\
+$\mathbb{Z}_p$ (every prime $p$) & $1$ & Yes & Yes & Yes & Yes & No \\
+Any $1$-cyclotomic ($p$ odd) & any & Yes & Yes & Yes & Not always & No \\
+\hline
+\end{tabular}}
+\end{table}
+
+\section{Formal Verification Summary}
+
+All definitions, auxiliary lemmas, and theorems in Sections 2--7 have been formally verified from first principles inside the namespace \texttt{Arxiv240400745} (with universe-polymorphic statements over any universe level), without unproved assumptions or computational reflection tactics, and every exported theorem depends strictly on the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The correspondence between the paper and the formalization is listed below in ascending source order:
+
+{\raggedright
+\begin{itemize}
+
+\item Core definitions \leandecl{60}{Is\allowbreak{}Pro\allowbreak{}P}, \leandecl{66}{frattini\allowbreak{}In}, \leandecl{80}{Frattini\allowbreak{}Resistant}, \leandecl{88}{Is\allowbreak{}Poset\allowbreak{}Frattini\allowbreak{}Resistant}, \leandecl{102}{Is\allowbreak{}Second\allowbreak{}Entry}, \leandecl{108}{Is\allowbreak{}Third\allowbreak{}Entry}, \leandecl{116}{Has\allowbreak{}Essential\allowbreak{}Triple\allowbreak{}Massey}, \leandecl{137}{Is\allowbreak{}Twisted\allowbreak{}Mod\allowbreak{}Sq\allowbreak{}Lift}, \leandecl{203}{Pro\allowbreak{}PPresented}, \leandecl{237}{Borromean\allowbreak{}Pro\allowbreak{}P}, \leandecl{263}{Ranked\allowbreak{}Borromean\allowbreak{}Pro\allowbreak{}P}, \leandecl{290}{Degenerate\allowbreak{}HNNPro\allowbreak{}P}, \leandecl{310}{Procyclic\allowbreak{}Pro\allowbreak{}P}, and \leandecl{360}{closed\allowbreak{}Derived}: Equations (1)--(5) and (8), together with the projective-limit pro-$p$ groups $G_p$, $G_{p, k}$, $B_p$, and $\mathbb{Z}_p$.
+
+\item \leandecl{416}{frattini\allowbreak{}Resistant\_\allowbreak{}iff\_\allowbreak{}poset\allowbreak{}Embedding} and \leandecl{463}{frattini\allowbreak{}Resistant\_\allowbreak{}torsion\allowbreak{}Free\_\allowbreak{}and\_\allowbreak{}subgroup}: Proposition~2.1(1)--(2).
+
+\item \leandecl{1126}{frattini\allowbreak{}Resistant\_\allowbreak{}of\_\allowbreak{}twisted\allowbreak{}Mod\allowbreak{}Sq\allowbreak{}Lift}: Theorem~1.2 (including Lemmas 2.2 and 2.3).
+
+\item \leandecl{2281}{finite\_\allowbreak{}commutator\allowbreak{}Centralizer\_\allowbreak{}wreath\_\allowbreak{}lift}: Theorem~1.3 (including Lemma~3.1 and Proposition~3.2).
+
+\item \leandecl{2988}{is\allowbreak{}Pro\allowbreak{}P\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P}, \leandecl{2996}{frattini\allowbreak{}Resistant\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P\_\allowbreak{}of\_\allowbreak{}odd}, \leandecl{3171}{not\_\allowbreak{}frattini\allowbreak{}Resistant\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P\_\allowbreak{}two}, and \leandecl{3177}{frattini\allowbreak{}Resistant\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P\_\allowbreak{}iff}: Propositions 4.1 and 4.2 and Theorem~1.1(1).
+
+\item \leandecl{3357}{cup\_\allowbreak{}product\_\allowbreak{}trivial\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P}, \leandecl{3367}{triple\allowbreak{}Massey\_\allowbreak{}vanishes\_\allowbreak{}iff\_\allowbreak{}det}, and \leandecl{3537}{card\_\allowbreak{}essential\allowbreak{}Triple\allowbreak{}Massey\_\allowbreak{}borromean\allowbreak{}Pro\allowbreak{}P}: Propositions 5.1 and 5.2 and Theorem~1.1(2)--(3).
+
+\item \leandecl{3786}{odd\_\allowbreak{}prime\_\allowbreak{}counterexample\_\allowbreak{}quadrelli} and \leandecl{3871}{not\_\allowbreak{}arxiv\_\allowbreak{}2404\_\allowbreak{}00745}: Universe-polymorphic all-odd-prime counterexample and full refutation of Conjectures 1.4 and 7.3 of \cite{Quadrelli2025}.
+
+\item \leandecl{4380}{open\allowbreak{}Subgroup\_\allowbreak{}torsion\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}twisted\allowbreak{}Lift} and \leandecl{5042}{direct\allowbreak{}Product\_\allowbreak{}procyclic\_\allowbreak{}dichotomy}: Lemma~6.1, Lemma~6.3, and Theorem~1.4(1)--(2).
+
+\item \leandecl{5650}{degenerate\allowbreak{}HNNPro\allowbreak{}P\_\allowbreak{}massey\_\allowbreak{}and\_\allowbreak{}not\_\allowbreak{}frattini\allowbreak{}Resistant} and \leandecl{6199}{ranked\allowbreak{}Borromean\allowbreak{}Pro\allowbreak{}P\_\allowbreak{}infinite\_\allowbreak{}family}: Proposition~7.1 and Theorem~1.4(3)--(4).
+
+\end{itemize}
+}
+
+\begin{thebibliography}{12}
+
+\bibitem{Dwyer1975}
+W.~G. Dwyer, \emph{Homology, Massey products and maps between groups}, J. Pure Appl. Algebra \textbf{6} (1975), no.~2, 177--190, \url{https://doi.org/10.1016/0022-4049(75)90006-7}.
+
+\bibitem{Efrat2014}
+I.~Efrat, \emph{The Zassenhaus filtration, Massey products, and representations of profinite groups}, Adv. Math. \textbf{263} (2014), 389--411, \url{https://doi.org/10.1016/j.aim.2014.07.006}.
+
+\bibitem{EfratMatzri2017}
+I.~Efrat and E.~Matzri, \emph{Triple Massey products and absolute Galois groups}, J. Eur. Math. Soc. (JEMS) \textbf{19} (2017), no.~12, 3629--3640, \url{https://doi.org/10.4171/jems/748}.
+
+\bibitem{MerkurjevScavia2025}
+A.~Merkurjev and F.~Scavia, \emph{On the Massey vanishing conjecture and formal Hilbert 90}, Proc. Lond. Math. Soc. (3) \textbf{130} (2025), no.~3, Paper No.~e70036, \url{https://doi.org/10.1112/plms.70036}.
+
+\bibitem{MinacTan2017}
+J.~Min\'a\v{c} and N.~D. T\^an, \emph{Triple Massey products and Galois theory}, J. Eur. Math. Soc. (JEMS) \textbf{19} (2017), no.~1, 255--284, \url{https://doi.org/10.4171/jems/665}.
+
+\bibitem{Quadrelli2024}
+C.~Quadrelli, \emph{Chasing maximal pro-$p$ Galois groups via $1$-cyclotomicity}, Mediterr. J. Math. \textbf{21} (2024), no.~2, Paper No.~56, \url{https://doi.org/10.1007/s00009-024-02598-0}.
+
+\bibitem{Quadrelli2025}
+C.~Quadrelli, \emph{Directed graphs, Frattini-resistance, and maximal pro-$p$ Galois groups}, J. Pure Appl. Algebra \textbf{229} (2025), no.~1, Paper No.~107857, \url{https://doi.org/10.1016/j.jpaa.2024.107857}; preprint (2024), \url{https://arxiv.org/abs/2404.00745}.
+
+\bibitem{RibesZalesskii2010}
+L.~Ribes and P.~Zalesskii, \emph{Profinite Groups}, 2nd ed., Ergeb. Math. Grenzgeb. (3), vol.~40, Springer-Verlag, Berlin, 2010, \url{https://doi.org/10.1007/978-3-642-01642-4}.
+
+\bibitem{SnopceTanushevski2020}
+I.~Snopce and S.~Tanushevski, \emph{Frattini-injectivity and maximal pro-$p$ Galois groups}, preprint (2020), \url{https://arxiv.org/abs/2009.09297}.
+
+\bibitem{SnopceTanushevski2023}
+I.~Snopce and S.~Tanushevski, \emph{Frattini-resistant direct products of pro-$p$ groups}, J. Algebra \textbf{622} (2023), 351--365, \url{https://doi.org/10.1016/j.jalgebra.2023.01.012}.
+
+\bibitem{SnopceZalesskii2022}
+I.~Snopce and P.~Zalesskii, \emph{Right-angled Artin pro-$p$ groups}, Bull. Lond. Math. Soc. \textbf{54} (2022), no.~5, 1904--1922, \url{https://doi.org/10.1112/blms.12664}.
+
+\bibitem{Wurfel1985}
+T.~W\"urfel, \emph{On a class of pro-$p$ groups occurring in Galois theory}, J. Pure Appl. Algebra \textbf{36} (1985), 95--103, \url{https://doi.org/10.1016/0022-4049(85)90063-5}.
+
+\end{thebibliography}
+
+\end{document}
